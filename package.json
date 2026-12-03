@@ -1,0 +1,18 @@
+{
+  "name": "lazybot",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "test": "pnpm --filter web test:run",
+    "engine:test": "cd packages/engine && poetry run pytest -q",
+    "engine:lint": "cd packages/engine && poetry run ruff check .",
+    "engine:dev": "cd packages/engine && poetry run uvicorn fantasy_bot.api.app:app --reload"
+  }
+}

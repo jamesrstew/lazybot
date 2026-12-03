@@ -1,0 +1,2077 @@
+<html><head><title>Couch Potato League - Lazy Sunday Legends | Fantasy Football | Yahoo! Sports</title></head><script>"varPRCurrTeamWeekProjectedPts" : 106.57,"varPROppTeamWeekProjectedPts" : 99.98,</script><body><table>arams='{"subsec": "Advanced Stats"}'>2024</a>
+       </li>
+                 </ul>
+            </div>
+    <div class="Absolute End" style="top: -12px;">
+            </div>
+  </div>
+</div>
+
+<div class="D-f Jc-sb W-100 Fz-xs Py-lg">
+    <div class="Px-med Fz-sm Va-mid">
+        <div id="fantasy_start_active_overlay" class="Atomic Relative"></div>
+    </div>
+    <div class="Ta-end Nowrap">
+                            <a class="Btn Btn-short Mend-med" href="/f1/424242/players?refteam=9">Add Player</a>
+            <a class="Btn Btn-short Mend-med" href="/f1/424242/9/dropplayer">Drop Player</a>
+                            <a class="yfa-rapid-beacon Btn Btn-short Mend-med" href="/f1/424242/research_assistant" data-sec="research_assistant" data-slk="my-team_button_click">Research Assistant</a>
+                                        <a class="Btn Btn-short Mend-med" href="/f1/424242/9/proposetrade">Create Trade</a>
+                    <a class="Btn Btn-short" href="/f1/424242/players?myteam=1">Compare My Team</a>
+            </div>
+</div>
+
+<!-- css so toast shows over ybar/top middle ad, dialog close button correct size -->
+<style type="text/css">
+div[id="fantasy_start_active_overlay"] > dialog { z-index: 10006 }
+div[id="fantasy_start_active_overlay"] svg[data-icon="close-default"] { box-sizing: content-box }
+</style>
+<script>
+    const actionType = "active";
+    const game = "nfl";
+    const showPremiumTooltip = false;
+    YSF.use('node', 'event', 'ysf-flowtips', function(Y) {
+        Y.on('domready', function(e) {
+            Y.Fantasy.rapid.beaconLinkViews([
+                {
+                    sec: 'global-start',
+                    _links: [{ slk: actionType, subsec: actionType, itc: 1, elm: 'expand', sport: game, pl4: game }]
+                }
+            ]);
+            if (showPremiumTooltip) {
+                new Y.Fantasy.Flowtips({
+                    tips: [{
+                        text: ['<div class="Fz-xxs"><p class="D-ib Fw-b Fz-xs">New</p><p>Start your optimal lineup</p></div>'],
+                        text_sel: ["#fantasy_start_active_overlay"],
+                        text_location: ["top"],
+                        next_sel: "body",
+                        next_event: "tap",
+                        abort_sel: "body",
+                        abort_event: "tap"
+                    }],
+                    callback: function() {
+                    }
+                });
+            }
+        });
+    });
+    const handleRosterUpdate = () => {
+        YSF.use('node', 'event', 'ysf-rosterswapper', function(Y) {
+            Y.Fantasy.Mod.reload("#team-roster");
+        });
+    };
+    const handlePlayerClick = (playerId) => {
+        if (window.YSF) {
+            window.YSF.use('event', function (Y) {
+                Y.fire('showPlayerNote', { playerId, view: 'gamelog' });
+            });
+        }
+    };
+    const handlePositionClick = (playerId) => {
+        const playerLink = document.querySelector(
+            `#team-roster tr.editable a[data-ys-playerid="${playerId}"]`
+        );
+        const playerRow = playerLink?.closest('tr');
+        if (playerRow) {
+            setTimeout(() => {
+                playerRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                playerRow.click();
+            }, 300);
+        }
+    };
+    var config = {
+        targetContainerId: 'fantasy_start_active_overlay',
+        env: "prod",
+        featuresById: {"enableRFV2AwsHost":false,"enableAssistantGM":true,"lockExtendedStart":true,"enableAssistantGMAlerts":true,"reactPlayernotesEnabled":true,"enableAssistantGMOptimizationsList":true},
+        dopt: null,
+        gameCode: game,
+        gameId: "470",
+        leagueId: "424242",
+        teamId: "9",
+        startOptimal: false,
+        showGlobalStart: false,
+        teamView: true,
+        gameData: {"gameCode":"nfl","sport":"football","week":"2","teamName":"Lazy Sunday Legends","leagueName":"Couch Potato League","leagueType":"private_free","end":"17"},
+        handleRosterUpdate,
+        handlePlayerClick,
+        handlePositionClick,
+        startActiveNotSupported: false    };
+    window.bootstrapFantasyStartActive && window.bootstrapFantasyStartActive(config);
+</script>
+</header>
+<div class="Bd No-p">
+<form method="post" action="/f1/424242/9/editroster" id="roster-edit-form" class="mode-swap">
+<section class="ysf-rosterswap-manager stat-target" role="group">
+  <p id="top-rostersave-msg" class="rostersave-msg Block Px-med Fz-xs Va-mid Ta-start"> </p>
+    <div id="statTable0-wrap" class="tablewrap" data-pos-type="O">  <table class="Table-plain Table Table-px-med Table-mid Ta-center Tz-xxs ysf-rosterswapper table-scroll" id="statTable0">
+    <caption class="Hidden-accessible"><span class="Hidden-accessible">Lazy Sunday Legends's Offense roster for week 2. <details>To edit your roster using the keyboard, press tab to select an editable row, enter to edit the row, and use the up and down arrows to select an available destination.</details></span></caption><thead><tr class="First"><th style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >&nbsp;</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >&nbsp;</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">&nbsp;</div></th><th title="Bye" class=""><div >&nbsp;</div></th><th title="" colspan="3" class="Alt"><div >Fantasy</div></th><th title="" class=""><div >Trends</div></th><th title="" colspan="3" class="Alt"><div >Passing</div></th><th title="" colspan="3" class="Last"><div >Rushing</div></th><th title="" colspan="4" class="Alt"><div >Receiving</div></th><th title="Return" class="Alt"><div >Ret</div></th><th title="Miscellaneous" class=""><div >Misc</div></th><th title="Fumbles" class="Alt"><div >Fum</div></th><th style="padding-left: 5px;" class="No-p Spacer"><div ></div></th></tr><tr class="Alt Last"><th title="Position" style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >Pos</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >Edit</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">Offense</div></th><th title="Bye Week" class="Ta-end"><div >Bye</div></th><th title="Fantasy Points" style="width: 30px;" class="Alt Ta-end Nowrap pts"><div >Fan Pts</div></th><th title="Projected Points" style="width: 30px;" class="Ta-end Nowrap"><div >Proj Pts</div></th><th title="Percent Started" class="Alt Ta-end Nowrap"><div >% Start</div></th><th title="Percent player is rostered in Yahoo leagues" class="Ta-end Nowrap"><div >% Ros</div></th><th title="Passing Yards" class="Alt Ta-end"><div >Yds</div></th><th title="Passing Touchdowns" class="Ta-end"><div >TD</div></th><th title="Interceptions" class="Alt Ta-end"><div >Int</div></th><th title="Rushing Attempts" class="Ta-end F-faded"><div >Att*</div></th><th title="Rushing Yards" class="Alt Ta-end"><div >Yds</div></th><th title="Rushing Touchdowns" class="Ta-end"><div >TD</div></th><th title="Targets" class="Alt Ta-end F-faded"><div >Tgt*</div></th><th title="Receptions" class="Ta-end"><div >Rec</div></th><th title="Receiving Yards" class="Alt Ta-end"><div >Yds</div></th><th title="Receiving Touchdowns" class="Ta-end"><div >TD</div></th><th title="Return Touchdowns" class="Alt Ta-end"><div >TD</div></th><th title="2-Point Conversions" class="Ta-end"><div >2PT</div></th><th title="Fumbles Lost" class="Alt Last Ta-end"><div >Lost</div></th><th style="padding-left: 5px;" class="No-p Spacer"><div ></div></th></tr></thead><tbody><tr class="First"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="QB">QB</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="30977" class="Miw-100"><option value="QB" selected>QB</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/yJviiBf4TwVs43MdEBTaLg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08122026/30977.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Josh Allen" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/30977" target="_blank" data-ys-playerid="30977" data-ys-playernote-view="notes" id="playernote-30977" title="Josh Allen">Josh Allen</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/30977/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="30977" data-ys-playernote-view="notes" id="playernote-30977" aria-label="Open player notes for Josh Allen"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Buf - QB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 31-24 vs Det</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >7</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >28.44</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >21.17</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >100%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="RB">RB</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="30121" class="Miw-100"><option value="RB" selected>RB</option><option value="W/R/T">W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/H6Xpn4cQmTQMbJAAHipg8g--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/30121.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Christian McCaffrey" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/30121" target="_blank" data-ys-playerid="30121" data-ys-playernote-view="notes" id="playernote-30121" title="Christian McCaffrey">Christian McCaffrey</a><span class="player-status D-ib Pstart-sm Nowrap"><span class="ysf-player-video-link Ta-start"><a href="#" class="playernote Ta-start yfa-icon yfa-video-forecast video-new Mend-xs yfa-rapid-beacon yfa-rapid-module-playernotes" data-ys-playerid="30121" data-ys-playernote-view="overview" id="playernote-30121" data-video-id="a845cc87-fb11-4068-a565-d3965799a065">Video Forecast</a></span><a href="https://sports.yahoo.com/nfl/players/30121/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-recent" data-ys-playerid="30121" data-ys-playernote-view="notes" id="playernote-30121" aria-label="Open player notes for Christian McCaffrey"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-recent" title="Player notes" aria-label="button">Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">SF - RB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 17-20 vs Mia</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >8</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >11.30</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >17.48</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >100%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class=""><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="RB">RB</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="29279" class="Miw-100"><option value="RB" selected>RB</option><option value="W/R/T">W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/sAYIRfQn53U_P1VcXpVacQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/29279.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Derrick Henry" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/29279" target="_blank" data-ys-playerid="29279" data-ys-playernote-view="notes" id="playernote-29279" title="Derrick Henry">Derrick Henry</a><span class="player-status D-ib Pstart-sm Nowrap"><span class="ysf-player-video-link Ta-start"><a href="#" class="playernote Ta-start yfa-icon yfa-video-forecast video-new Mend-xs yfa-rapid-beacon yfa-rapid-module-playernotes" data-ys-playerid="29279" data-ys-playernote-view="overview" id="playernote-29279" data-video-id="d5488cdc-e1ce-4a34-b27c-6b4f5f8df380">Video Forecast</a></span><a href="https://sports.yahoo.com/nfl/players/29279/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="29279" data-ys-playernote-view="notes" id="playernote-29279" aria-label="Open player notes for Derrick Henry"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Bal - RB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 27-13 vs NO</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >13</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >19.80</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >13.53</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >100%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="WR">WR</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="33398" class="Miw-100"><option value="WR" selected>WR</option><option value="W/R/T">W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/VijS7gY7HFXT8GZWp.hjdQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08212026/33398.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="DeVonta Smith" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/33398" target="_blank" data-ys-playerid="33398" data-ys-playernote-view="notes" id="playernote-33398" title="DeVonta Smith">DeVonta Smith</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/33398/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="33398" data-ys-playernote-view="notes" id="playernote-33398" aria-label="Open player notes for DeVonta Smith"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Phi - WR</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 13-24 @ Ten</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >10</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >6.40</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >11.49</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >100%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class=""><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="WR">WR</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="41804" class="Miw-100"><option value="WR" selected>WR</option><option value="W/R/T">W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/veQQ7_WdFWqfvXuAaG2bGg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08242026/41804.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Emeka Egbuka" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/41804" target="_blank" data-ys-playerid="41804" data-ys-playernote-view="notes" id="playernote-41804" title="Emeka Egbuka">Emeka Egbuka</a><span class="player-status D-ib Pstart-sm Nowrap"><span class="ysf-player-video-link Ta-start"><a href="#" class="playernote Ta-start yfa-icon yfa-video-forecast video-new Mend-xs yfa-rapid-beacon yfa-rapid-module-playernotes" data-ys-playerid="41804" data-ys-playernote-view="overview" id="playernote-41804" data-video-id="1ba20fb0-e78e-4eaa-95b4-bee72ddb29b6">Video Forecast</a></span><a href="https://sports.yahoo.com/nfl/players/41804/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="41804" data-ys-playernote-view="notes" id="playernote-41804" aria-label="Open player notes for Emeka Egbuka"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">TB - WR</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 28-21 @ TB</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >10</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >14.10</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >9.27</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >98%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="TE">TE</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="41877" class="Miw-100"><option value="TE" selected>TE</option><option value="W/R/T">W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/IAmZRHH4XdpLnT0lbZYrLw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062025/41877.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Harold Fannin Jr." style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/41877" target="_blank" data-ys-playerid="41877" data-ys-playernote-view="notes" id="playernote-41877" title="Harold Fannin Jr.">Harold Fannin Jr.</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/41877/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="41877" data-ys-playernote-view="notes" id="playernote-41877" aria-label="Open player notes for Harold Fannin Jr."><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Cle - TE</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 26-20 vs Was</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >11</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >5.30</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >8.57</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >98%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class=""><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="W/R/T">W/R/T</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="42654" class="Miw-100"><option value="RB">RB</option><option value="W/R/T" selected>W/R/T</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/1z3WDBZSVGbM0dCiIo5dsg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08112026/42654.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Jadarian Price" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/42654" target="_blank" data-ys-playerid="42654" data-ys-playernote-view="notes" id="playernote-42654" title="Jadarian Price">Jadarian Price</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/42654/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-recent" data-ys-playerid="42654" data-ys-playernote-view="notes" id="playernote-42654" aria-label="Open player notes for Jadarian Price"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-recent" title="Player notes" aria-label="button">Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Sea - RB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 24-10 @ Ari</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >11</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >0.00</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >11.13</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >96%</div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt bench"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="BN">BN</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="27581" class="Miw-100"><option value="WR">WR</option><option value="W/R/T">W/R/T</option><option value="BN" selected>BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/wuwanyyS6mGdDgkKED_STA--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08252025/27581.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Davante Adams" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/27581" target="_blank" data-ys-playerid="27581" data-ys-playernote-view="notes" id="playernote-27581" title="Davante Adams">Davante Adams</a><span class="player-status D-ib Pstart-sm Nowrap"><span class="ysf-player-video-link Ta-start"><a href="#" class="playernote Ta-start yfa-icon yfa-video-forecast video-new Mend-xs yfa-rapid-beacon yfa-rapid-module-playernotes" data-ys-playerid="27581" data-ys-playernote-view="overview" id="playernote-27581" data-video-id="b342f9ef-1e2d-4331-9479-3479636aa828">Video Forecast</a></span><a href="https://sports.yahoo.com/nfl/players/27581/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-recent" data-ys-playerid="27581" data-ys-playernote-view="notes" id="playernote-27581" aria-label="Open player notes for Davante Adams"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-recent" title="Player notes" aria-label="button">Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">LAR - WR</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 24-10 vs Cle</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >11</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >9.90</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >10.00</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >97%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="bench"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="BN">BN</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="33514" class="Miw-100"><option value="RB">RB</option><option value="W/R/T">W/R/T</option><option value="BN" selected>BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/XCiDXF9C1hqmXkx3gIR8hw--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08062026/33514.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Chuba Hubbard" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/33514" target="_blank" data-ys-playerid="33514" data-ys-playernote-view="notes" id="playernote-33514" title="Chuba Hubbard">Chuba Hubbard</a><span class="player-status D-ib Pstart-sm Nowrap"><span class="ysf-player-video-link Ta-start"><a href="#" class="playernote Ta-start yfa-icon yfa-video-forecast video-new Mend-xs yfa-rapid-beacon yfa-rapid-module-playernotes" data-ys-playerid="33514" data-ys-playernote-view="overview" id="playernote-33514" data-video-id="49bbcdc8-e858-4a7d-a90a-29ba1e226639">Video Forecast</a></span><a href="https://sports.yahoo.com/nfl/players/33514/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="33514" data-ys-playernote-view="notes" id="playernote-33514" aria-label="Open player notes for Chuba Hubbard"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Car - RB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 10-24 @ Atl</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >5</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >0.00</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >8.33</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >90%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt bench"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="BN">BN</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="40063" class="Miw-100"><option value="WR">WR</option><option value="W/R/T">W/R/T</option><option value="BN" selected>BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/s5.ldFPsQmP4Gw8Y3yngaQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08142026/40063.3.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Jayden Reed" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/40063" target="_blank" data-ys-playerid="40063" data-ys-playernote-view="notes" id="playernote-40063" title="Jayden Reed">Jayden Reed</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/40063/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="40063" data-ys-playernote-view="notes" id="playernote-40063" aria-label="Open player notes for Jayden Reed"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">GB - WR</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 21-17 @ NYJ</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >11</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >7.70</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >9.27</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >86%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="bench"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="BN">BN</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="29235" class="Miw-100"><option value="QB">QB</option><option value="BN" selected>BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/LjtqC324pOusqUWuIkssHQ--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/29235.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Jared Goff" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/29235" target="_blank" data-ys-playerid="29235" data-ys-playernote-view="notes" id="playernote-29235" title="Jared Goff">Jared Goff</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/29235/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-new" data-ys-playerid="29235" data-ys-playernote-view="notes" id="playernote-29235" aria-label="Open player notes for Jared Goff"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Det - QB</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 24-31 @ Buf</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >6</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >16.10</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >15.08</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >86%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr><tr class="Alt Last bench"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="BN">BN</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="34085" class="Miw-100"><option value="TE">TE</option><option value="W/R/T">W/R/T</option><option value="BN" selected>BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/QUjnuX5E0PjRiT4f7jutBg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08132026/34085.1.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Jake Ferguson" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/34085" target="_blank" data-ys-playerid="34085" data-ys-playernote-view="notes" id="playernote-34085" title="Jake Ferguson">Jake Ferguson</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/34085/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-old" data-ys-playerid="34085" data-ys-playernote-view="notes" id="playernote-34085" aria-label="Open player notes for Jake Ferguson"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-old" title="No new player Notes" aria-label="button">No new player Notes</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Dal - TE</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 20-27 vs NYG</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >14</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >12.60</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >7.97</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >80%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end F-faded"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="No-p Spacer"><div ></div></td></tr></tbody></table></div><div id="statTable1-wrap" class="tablewrap" data-pos-type="K">  <table class="Table-plain Table Table-px-med Table-mid Ta-center Tz-xxs ysf-rosterswapper table-scroll" id="statTable1">
+    <caption class="Hidden-accessible"><span class="Hidden-accessible">Lazy Sunday Legends's Kickers roster for week 2. <details>To edit your roster using the keyboard, press tab to select an editable row, enter to edit the row, and use the up and down arrows to select an available destination.</details></span></caption><thead><tr class="First"><th style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >&nbsp;</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >&nbsp;</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">&nbsp;</div></th><th title="Bye" class=""><div >&nbsp;</div></th><th title="" colspan="3" class="Alt"><div >Fantasy</div></th><th title="" class="Last"><div >Trends</div></th><th title="" colspan="5" class="Alt"><div >Field Goals Made</div></th><th title="Point After TD" class=""><div >PAT</div></th><th style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></th></tr><tr class="Alt Last"><th title="Position" style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >Pos</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >Edit</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">Kickers</div></th><th title="Bye Week" class="Ta-end"><div >Bye</div></th><th title="Fantasy Points" style="width: 30px;" class="Alt Ta-end Nowrap pts"><div >Fan Pts</div></th><th title="Projected Points" style="width: 30px;" class="Ta-end Nowrap"><div >Proj Pts</div></th><th title="Percent Started" class="Alt Ta-end Nowrap"><div >% Start</div></th><th title="Percent player is rostered in Yahoo leagues" class="Ta-end Nowrap"><div >% Ros</div></th><th title="Field Goals 0-19 Yards" class="Alt Ta-end"><div >0&#8209;19</div></th><th title="Field Goals 20-29 Yards" class="Ta-end"><div >20&#8209;29</div></th><th title="Field Goals 30-39 Yards" class="Alt Ta-end"><div >30&#8209;39</div></th><th title="Field Goals 40-49 Yards" class="Ta-end"><div >40&#8209;49</div></th><th title="Field Goals 50+ Yards" class="Alt Ta-end"><div >50+</div></th><th title="Point After Attempt Made" class="Last Ta-end"><div >Made</div></th><th style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></th></tr></thead><tbody><tr class="First Last"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="K">K</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="29792" class="Miw-100"><option value="K" selected>K</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/iu/api/res/1.2/.zdwqRqqw89gaOLR.iJBUg--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MjtkeD04NTY7ZHk9MDtmaT11bGNyb3A7aD0yMTU7cT0xMDA7dz0xNjU-/https://s.yimg.com/xe/i/us/sp/v/nfl_cutout/players_l/08192025/29792.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Ka'imi Fairbairn" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/players/29792" target="_blank" data-ys-playerid="29792" data-ys-playernote-view="notes" id="playernote-29792" title="Ka'imi Fairbairn">Ka'imi Fairbairn</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/players/29792/news" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-old" data-ys-playerid="29792" data-ys-playernote-view="notes" id="playernote-29792" aria-label="Open player notes for Ka'imi Fairbairn"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-old" title="No new player Notes" aria-label="button">No new player Notes</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Hou - K</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final W 30-27 vs Cin</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >8</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >8.00</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >7.86</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >98%</div></td><td class="Alt Ta-end"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></td></tr></tbody></table></div><div id="statTable2-wrap" class="tablewrap" data-pos-type="DT">  <table class="Table-plain Table Table-px-med Table-mid Ta-center Tz-xxs ysf-rosterswapper table-scroll" id="statTable2">
+    <caption class="Hidden-accessible"><span class="Hidden-accessible">Lazy Sunday Legends's Defense/Special Teams roster for week 2. <details>To edit your roster using the keyboard, press tab to select an editable row, enter to edit the row, and use the up and down arrows to select an available destination.</details></span></caption><thead><tr class="First"><th style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >&nbsp;</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >&nbsp;</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">&nbsp;</div></th><th title="Bye" class=""><div >&nbsp;</div></th><th title="" colspan="3" class="Alt"><div >Fantasy</div></th><th title="" class=""><div >Trends</div></th><th title="" class="Alt"><div >&nbsp;</div></th><th title="" colspan="2" class=""><div >Tackles</div></th><th title="" colspan="2" class="Last"><div >Turnovers</div></th><th title="Touchdowns" class=""><div >TD</div></th><th title="Miscellaneous" class="Alt"><div >Misc</div></th><th title="Return" class=""><div >Ret</div></th><th style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></th></tr><tr class="Alt Last"><th title="Position" style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div >Pos</div></th><th style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden"><div >Edit</div></th><th style="width: 270px;" class="Alt Ta-start player"><div  style="width: 270px;" class="Ov-h">Defense/Special Teams</div></th><th title="Bye Week" class="Ta-end"><div >Bye</div></th><th title="Fantasy Points" style="width: 30px;" class="Alt Ta-end Nowrap pts"><div >Fan Pts</div></th><th title="Projected Points" style="width: 30px;" class="Ta-end Nowrap"><div >Proj Pts</div></th><th title="Percent Started" class="Alt Ta-end Nowrap"><div >% Start</div></th><th title="Percent player is rostered in Yahoo leagues" class="Ta-end Nowrap"><div >% Ros</div></th><th title="Points Allowed" class="Alt Ta-end F-faded"><div >Pts vs.*</div></th><th title="Sack" class="Ta-end"><div >Sack</div></th><th title="Safety" class="Alt Ta-end"><div >Safe</div></th><th title="Interception" class="Ta-end"><div >Int</div></th><th title="Fumble Recovery" class="Alt Ta-end"><div >Fum Rec</div></th><th title="Touchdown" class="Ta-end"><div >TD</div></th><th title="Block Kick" class="Alt Ta-end"><div >Blk Kick</div></th><th title="Kickoff and Punt Return Touchdowns" class="Last Ta-end"><div >TD</div></th><th style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></th></tr></thead><tbody><tr class="First Last"><td style="min-width: 42px; width: 60px" class="Alt Ta-c pos headcol"><div ><span class="pos-label Btn-primary Btn-short Miwpx-40 Block Nowrap" data-pos="DEF">DEF</span></div></td><td style="min-width: 60px; width: 60px;" class="Ta-start edit Js-hidden Bdrstart"><div ><select name="100023" class="Miw-100"><option value="DEF" selected>DEF</option><option value="BN">BN</option></select></div></td><td style="width: 270px;" class="Alt Ta-start player Bdrstart"><div  style="width: 270px;" class="Ov-h">            <div class="D-f Jc-fs Ai-c Py-xxs">
+                <div class="Lh-0 Relative">
+                    <img src="https://s.yimg.com/cv/apiv2/default/nfl/20190724/70x70/2019_PIT_wbg.png" width="48px" height="48px" class="Bdr-radius-50 Bdr" alt="Steelers" style="object-fit: contain; object-position: top;" />
+                </div>
+                <div class="Pstart-sm" style="width: calc(100% - 48px);">
+                            <div class="D-f Jc-sb Ai-c">
+            <div class="Ta-start Truncate">
+                <div class="ysf-player-name Nowrap Relative Lh-xs">
+                    <a class="Nowrap name F-link playernote" href="https://sports.yahoo.com/nfl/teams/pittsburgh/" target="_blank" data-ys-playerid="100023" data-ys-playernote-view="notes" id="playernote-100023" title="Steelers">Steelers</a><span class="player-status D-ib Pstart-sm Nowrap"><a href="https://sports.yahoo.com/nfl/teams/pittsburgh/" target="_blank" class="playernote Ta-start yfa-icon Z-1 yfa-rapid-beacon yfa-rapid-module-playernotes playernote-old" data-ys-playerid="100023" data-ys-playernote-view="notes" id="playernote-100023" aria-label="Open player notes for Steelers"><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-old" title="No new player Notes" aria-label="button">No new player Notes</span></a></span>
+                    <span class="D-b"><span class="Fz-xxs">Pit - DEF</span> </span>
+                </div>
+                <div class="ysf-player-detail Nowrap Fz-xxs Lh-xs"><span class="ysf-game-status ">Final L 14-17 @ NE</span></div>
+            </div>
+        </div>
+                </div>
+            </div></div></td><td class="Ta-end Bdrstart"><div >9</div></td><td style="width: 30px;" class="Alt Ta-end Nowrap pts Bdrstart"><div >11.00</div></td><td style="width: 30px;" class="Ta-end Nowrap"><div >6.07</div></td><td class="Alt Ta-end Nowrap"><div ></div></td><td class="Ta-end Nowrap Bdrstart"><div >79%</div></td><td class="Alt Ta-end F-faded"><div >7</div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Alt Ta-end"><div ><span class="F-faded">-</span></div></td><td class="Last Ta-end"><div ><span class="F-faded">-</span></div></td><td style="padding-left: 5px;" class="Alt No-p Spacer"><div ></div></td></tr></tbody></table></div></section><div class="Ov-h">
+            <div class="Grid-spread-top H-0">
+            <div class="Grid-u">
+                                                    <div class="ysf-buttonbar Mtop-lg" id="buttonbar">
+                        <input type="hidden" name="week" value="2">
+                        <input type="hidden" name="stat1" value="S">
+                        <input type="hidden" name="stat2" value="W">
+                        <input type="hidden" name="crumb" value="19ZQE0fRyi5">
+                        <input type="hidden" name="jsubmit" value="Save Changes" class="Btn Btn-primary roster-save-btn">
+                                                <p class="rostersave-msg Inlineblock Px-med Fz-xs Va-mid Ta-start"> </p>
+                    </div>
+                            </div>
+            <div class="Grid-u">
+                            </div>
+        </div>
+</div>
+</form>
+</div>
+</section>
+
+<style type="text/css">
+.ysf-stat-note {
+    z-index: 10000;
+}
+</style>
+
+<section class="Thm-inherit">
+    <div id="ysf-stat-notes">
+            <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-30977">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-30977"></a>
+                    <h3 class="Fz-lg Fw-b">Josh Allen</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-30121">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-30121"></a>
+                    <h3 class="Fz-lg Fw-b">Christian McCaffrey</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-29279">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-29279"></a>
+                    <h3 class="Fz-lg Fw-b">Derrick Henry</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-33398">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-33398"></a>
+                    <h3 class="Fz-lg Fw-b">DeVonta Smith</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-41804">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-41804"></a>
+                    <h3 class="Fz-lg Fw-b">Emeka Egbuka</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-41877">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-41877"></a>
+                    <h3 class="Fz-lg Fw-b">Harold Fannin Jr.</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-42654">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-42654"></a>
+                    <h3 class="Fz-lg Fw-b">Jadarian Price</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-27581">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-27581"></a>
+                    <h3 class="Fz-lg Fw-b">Davante Adams</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-33514">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-33514"></a>
+                    <h3 class="Fz-lg Fw-b">Chuba Hubbard</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-40063">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-40063"></a>
+                    <h3 class="Fz-lg Fw-b">Jayden Reed</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-29235">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-29235"></a>
+                    <h3 class="Fz-lg Fw-b">Jared Goff</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-34085">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-34085"></a>
+                    <h3 class="Fz-lg Fw-b">Jake Ferguson</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-29792">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-29792"></a>
+                    <h3 class="Fz-lg Fw-b">Ka'imi Fairbairn</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+                <div class="Thm-inherit Tooltip No-m No-p ysf-stat-note pps hidden Grid-u-1-3 Absolute Grid-h-mid" id="pps-100023">
+            <div class="F-icon Fz-xxl Grid-u F-overlay arrow F-shade2">
+                &#xe006;            </div>
+            <div class="Bg-overlay Bdr-radius Grid-u-11-12 Box-shadow P-med">
+                <div class="Hd Ta-c">
+                    <a name="pps-100023"></a>
+                    <h3 class="Fz-lg Fw-b">Steelers</h3>
+                    <p class="Fz-xxs No-p F-shade2">Week 2 Fantasy Points Breakdown</p>
+                </div>
+                <div class="Bd No-p Fz-xs">
+                    <p class="Ta-c">No stats for this player.</p>                </div>
+            </div>
+        </div>
+            </div>
+</section>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const editButtonClass = "pos-label";
+        if (editButtonClass) {
+            const labels = document.querySelectorAll(`.${editButtonClass}`);
+            let maxWidth = 0;
+            for (let i = 0; i < labels.length; i++) {
+                const label = labels[i];
+                const width = label.offsetWidth;
+                maxWidth = Math.max(maxWidth, width);
+            }
+
+            for (let i = 0; i < labels.length; i++) {
+                const label = labels[i];
+                label.style.width = `${maxWidth}px`;
+            }
+        }
+    });
+</script>
+
+<section id="video-forecast" class="Mod Overlay yui3-overlay-content-dark" data-overlay-name="video-forecast" data-overlay-width="1020px"> 
+    <header class="Hd Px-xxl Py-sm F-shade3">
+        <div class="Grid-h-mid">
+            <div class="Grid-u">
+                <span class="Logo Block Wpx-90 T-hidden">Yahoo Fantasy</span>
+            </div>
+            <div class="Grid-u F-header Fz-xl Fw-200 Mstart-lg C-w">
+                <span>Fearless Forecast</span>
+            </div>
+            <div class="Grid-u Va-mid Ta-end Mstart-xxl">
+                <span class="ysf-overlay-close F-icon Fz-sm Cur-p Absolute Topend Mend-med Mtop-sm">&#xe009;</span>
+            </div>
+        </div>
+    </header>
+    <div class="Bd Player-bg Grid-h-top">
+            <div id="video-forecast-container" class="Grid-u" style="width: 700px; height: 380px;"></div>
+<script type="text/javascript">
+    YSF.use('event', 'ysf-video-player', function (Y) {
+      Y.Fantasy.VideoPlayer.init({"video":{"width":700,"height":380,"config":{"site":"fantasy","region":"US","lang":"en-US","autoplay":true,"pageSpaceId":"782200906","playlist":{"videoRecommendations":false,"mediaItems":[]},"playlistUI":{"show":true,"position":"bottom","theme":"dark"},"YVAP":{"accountId":"82","playContext":"nflfantasy","timeout":5000,"adsReady":true},"analytics":{"ga":{"ga_tag_id":"G-8CSZHGJ8KX","y_property_section":"yahoo_fantasy_sports"}},"logoOverlay":"bottomLeft"}},"id":"video-forecast","overlay":{"width":1020,"title":"Fearless Forecast"},"meta":{"width":300}});
+    });
+</script>
+        <div class="player-meta Grid-u Px-med F-bright" style="width: 300px">
+            <h2 class="player-meta-title No-mtop Fz-lg Mbot-lg"></h2>
+            <p class="player-meta-provider Mbot-lg">
+                by <a href="" class="player-meta-provider-link F-bright"></a>
+            </p>
+            <p class="player-meta-desc Fz-med"></p>
+        </div>
+            </div>
+</section>
+
+
+<section id="glossary-overlay" class="P-xxl Phone-px-xxl Phone-ptop-xxl Phone-pbot-xxs Phone-fill-x Thm-inherit Overlay Ta-c Relative" data-overlay-name="glossary-overlay" data-overlay-height="" data-overlay-width="90%" style="color: #26282a; ">
+    <span class="ysf-overlay-close F-icon Fz-xl Cur-p Absolute Topend Mend-lg Mtop-lg yfa-rapid-beacon yfa-rapid-module-glossary-overlay">&#xe009;</span>
+    <div class="Mtop-xl">
+        <section id="advancedStatsGlossary" class="Mod Thm-inherit No-m W-100">
+  <div class="Bd No-p No-bdry Js-submods">
+        <section class="Mod Thm-inherit No-mend">
+    <div id="statsearch" class="Bd No-p">
+        <div class="statsearchbox Relative">
+            <div class="Mbot-lg">
+                <input placeholder="Search for a stat" type="search" name="search" class="Input Input-med text Py-lg Fz-sm statsearch W-100" autocomplete="true" id="statsearchtext" data-closeicon="&#xe200;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script charset="utf-8" language="javascript">
+    YSF.use('node', function(Y) {
+        Y.on('keyup', viewStats, '#statsearchtext');
+        Y.on('click', function() {
+            var input = Y.one('#statsearchtext');
+            input.set('value', '');
+            viewStats(input);
+        }, '.statNav');
+
+        function viewStats(e) {
+            var input,
+            filter,
+            listEls,
+            statAbbr,
+            statName,
+            currInput,
+            noResultText,
+            hasSearchResult = false;
+
+            input = e.target || e;
+            inputText = input.get('value');
+            noResultText = Y.one('#noResultText');
+
+            filter = inputText.toUpperCase();
+
+            // Loop through all list items, and hide those who don't match the search query
+            Y.all('.stat').each(function(currListEl, index) {
+                statAbbr = currListEl.one('.stat_abbr');
+                statName = currListEl.one('.stat_name');
+
+                abbrTextValue = statAbbr.get('text');
+                nameTextValue = statName.get('text');
+
+                if (abbrTextValue.toUpperCase().indexOf(filter) > -1 || nameTextValue.toUpperCase().indexOf(filter) > -1) {
+                    currListEl.removeClass("Hidden");
+                    hasSearchResult = true;
+                } else {
+                    currListEl.addClass("Hidden");
+                }
+            });
+
+            if(hasSearchResult) {
+                noResultText.addClass("Hidden");
+            } else {
+                noResultText.removeClass("Hidden");
+            }
+        }
+    });
+</script>
+              <section id="advanced stats" class='Selected Submod statsContainer'>
+        <ul id="statsList" class="Fz-med Ta-start">
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    AirYds                  </span>
+                  -
+                  <span class="stat_name">
+                    Passing air yards                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of yards the ball traveled from the line of scrimmage to the point of reception.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  The farther a pass travels down field, the more likely it is to result in a big point total for fantasy.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    AirYds                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving air yards                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The yardage from where the ball is caught to where the player’s action is over.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  The farther a target travels down field, the more likely it is to result in a big point total for fantasy.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    Blitz                  </span>
+                  -
+                  <span class="stat_name">
+                    Defensive blitzes                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  When an individual player is brought in on a blitz during a play. This statistic is designed to look at non-linemen, and is only used for linebackers and defensive backs as players that blitzed.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Blitzing can increase the odds of securing a sack or turnover.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    BrkTkl                  </span>
+                  -
+                  <span class="stat_name">
+                    Broken tackles                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of broken tackles the rusher achieves on a rush or pass play. This is classified when the runner does something significant to get past or through a defender                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Breaking tackles increases the chances a back gets to add more yards to their total but also helps measure player talent.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    BrkTkl                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving broken tackles                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of broken tackles the rusher achieves on a rush or pass play. This is classified when the runner does something significant to get past or through a defender.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Receivers adding additional yards after contact is a great way to boost their ceiling.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    BrkTkl                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing broken tackles                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of broken tackles the rusher achieves on a rush or pass play. This is classified when the runner does something significant to get past or through a defender                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Breaking tackles increases the chances a back gets to add more yards to their total but also helps measure player talent.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    Tgts                  </span>
+                  -
+                  <span class="stat_name">
+                    Targets against                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  When the pass is thrown to a receiver that the defensive player is covering.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  A defender who is targeted a lot in coverage might be due to quarterbacks trying to exploit the player.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    1stdwn                  </span>
+                  -
+                  <span class="stat_name">
+                    Passing first downs                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of first downs that were achieved via passing.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Offenses the move the ball best downfield through the air are in better position to finish with touchdowns.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    1stdwn                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving first downs                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of first downs that were achieved via receiving.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Receivers that help move their offense down the field consistently earn targets and boost their unit's overall touchdown chances.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    1stdwn                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing first downs                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of first downs that were achieved via rushing.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Running backs that help move their offense down the field consistently earn touches and boost their unit's overall touchdown chances.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    PckTme                  </span>
+                  -
+                  <span class="stat_name">
+                    Passing pocket time                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number in seconds from the snap of the ball to when the QB releases the ball or leaves the pocket.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Helps show a quarterback's play-style, as rushing/improvisational quarterbacks typically hold the ball longer.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    RZAtt                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing red zone attempts                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of times a runner rushed on a play in the red zone.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  The more red zone carries a player receivers, the higher their chances are at scoring a touchdown                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    RZTar                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving red zone attempts                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of times a receiver was targeted on a play in the red zone.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  The more red zone targets a player receivers, the higher their chances are at scoring a touchdown.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    RuTFL                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing tackle for loss                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The defensive player tackled the runner behind the line of scrimmage.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Running backs who consistently get tackled behind the line are less likely to gain yards and this might signal a bad offensive line.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    RuTFLY                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing tackle for loss yards                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The yardage from line of scrimmage to where tackle for loss occurred.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Running backs who consistently get tackled behind the line are less likely to gain yards and this might signal a bad offensive line.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    YAC                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving yards after catch                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  Defensive rating measures how many points the player allowed per 100 possessions he individually faced while on the court.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Receivers adding additional yards after the catch is a great way to boost their ceiling.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    YACON                  </span>
+                  -
+                  <span class="stat_name">
+                    Receiving yards after contact                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of yards the receiver achieves after first contact by a defender.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Receivers adding additional yards via broken tackels is a great way to boost their ceiling.                </div>
+              </section>
+            </li>
+                      <li class="Py-lg stat Cur-p Bdrbot">
+              <div class="Grid-spread-mid">
+                <div class="Grid-u">
+                  <span class="stat_abbr">
+                    YACON                  </span>
+                  -
+                  <span class="stat_name">
+                    Rushing yards after contact                  </span>
+                </div>
+                <span class="F-icon Fz-lg Grid-u Mend-lg arrowIcon" aria-label="Expand/Collapse stat definition">&#xe002;</span>
+              </div>
+              <section class="Hidden">
+                <div class="Fz-sm Mbot-med">Definition</div>
+                <div class="Fz-xs Mbot-xl" style="color: gray;">
+                  The number of yards the runner achieves after first contact by a defender.                </div>
+                <div class="Fz-sm Mbot-med">Why does this stat matter for fantasy?</div>
+                <div class="Fz-xs Mbot-med" style="color: gray;">
+                  Breaking tackles increases the chances a back gets to add more yards to their total but also helps measure player talent.                </div>
+              </section>
+            </li>
+                  </ul>
+      </section>
+        <div id="noResultText" class="Fz-sm Mbot-xxl Ta-c Hidden">No stats match your search query</div>
+  </div>
+</section>
+
+<script charset="utf-8" language="javascript">
+  YSF.use('node', function(Y) {
+    Y.on('click', function(e) {
+      const el = e.target;
+      const statList = el.ancestor('li', true);
+      const statSection = statList.one('section');
+      statSection.toggleClass("Hidden");
+      const isHidden = statSection.hasClass("Hidden");
+
+      const arrowDown = "&#xe002;";
+      const arrowUp = "&#xe004;";
+
+      const arrowIcon = statList.one('.arrowIcon');
+      const arrow = isHidden ? arrowDown : arrowUp;
+      arrowIcon.empty();
+      arrowIcon.append(arrow);
+    }, '#statsList');
+
+    Y.on('click', function(e) {
+      var statSection, arrowIcon;
+      const arrowUp = "&#xe004;";
+      const arrowDown = "&#xe002;";
+      const viewAllStats = Y.one('#viewAllStats');
+      const shouldExpand = viewAllStats.hasClass("expand");
+      const viewAllStatsText = viewAllStats.get('text');
+
+      // text should change to opposite
+      const viewStatsInnerText = shouldExpand ? "Collapse All" : "Expand All";
+      viewAllStats.toggleClass("expand");
+      viewAllStats.set("text", viewStatsInnerText);
+      viewAllStats.set("aria-label", viewStatsInnerText);
+
+      // iterate through all list elements...
+      Y.all('.stat').each(function(statList, idx) {
+        // get section with description
+        statSection = statList.one('section');
+        arrowIcon = statList.one('.arrowIcon');
+
+        shouldExpand ? statSection.removeClass("Hidden") : statSection.addClass("Hidden");
+        arrowIcon.empty();
+        shouldExpand ? arrowIcon.append(arrowUp) : arrowIcon.append(arrowDown);
+      });
+    }, '#viewAllStats');
+  });
+</script>
+    </div>
+</section><section class="Mod Thm-inherit tablelegend" >
+    <div class="D-f W-100 Mtop-xxl">
+                <section class="Fx-1 Bdr Bdr-radius-med P-lg Grid-h-top Grid-2col">
+            <div class="Grid-u Bdrend Pend-xxl H-100">
+                <h3 class="Fz-lg Mbot-lg">Legends and Glossaries</h3>
+                <ul id="legend" class="List List-rich">
+                                            <li class="Listitem">
+                            <a href="#" class="yfa-overlay-trigger D-f Jc-sb Ai-c Td-n Lh-1" data-overlay-name="legend" id="0">
+                                <span class="Grid-u Fz-med">Legend</span>
+                                <span class="Grid-u F-icon Fz-xl">
+                                    &#xe005;                                </span>
+                            </a>
+                        </li>
+                                            <li class="Listitem">
+                            <a href="#" class="yfa-overlay-trigger D-f Jc-sb Ai-c Td-n Lh-1" data-overlay-name="stats_legend" id="1">
+                                <span class="Grid-u Fz-med">Stats</span>
+                                <span class="Grid-u F-icon Fz-xl">
+                                    &#xe005;                                </span>
+                            </a>
+                        </li>
+                                            <li class="Listitem">
+                            <a href="#" class="yfa-overlay-trigger D-f Jc-sb Ai-c Td-n Lh-1" data-overlay-name="positions_legend" id="2">
+                                <span class="Grid-u Fz-med">Positions</span>
+                                <span class="Grid-u F-icon Fz-xl">
+                                    &#xe005;                                </span>
+                            </a>
+                        </li>
+                                            <li class="Listitem">
+                            <a href="#" class="yfa-overlay-trigger Beacon yfa-rapid-beacon-module-advancedstatsglossary D-f Jc-sb Ai-c Td-n Lh-1" data-overlay-name="glossary-overlay" id="3">
+                                <span class="Grid-u Fz-med">Advanced Stats Glossary</span>
+                                <span class="Grid-u F-icon Fz-xl">
+                                    &#xe005;                                </span>
+                            </a>
+                        </li>
+                                    </ul>
+            </div>
+            <div class="Grid-u Pstart-xxl">
+                <h3 class="Fz-lg Mbot-lg">The Fine Print</h3>
+                <div class="F-shade">
+                    Projections Powered by <a class="F-link" target="_new" href="http://www.rotowire.com/">Rotowire. </a>
+                    <span class="official-stats">Week 2 stats may change if <a class="F-link" href="/f1/424242/statcorrections">Stat corrections</a> are applied by Thursday, Sep 24. All game times are shown in EDT. </span><span class="nonscoring">Asterisks (*) denote non-scoring stats.</span>                </div>
+            </div>
+        </section>
+                    <section class="Mstart-xl">
+                <div style="min-height: ;" class="Tst-adlocation-LREC2">        <div id="ad_mid_right" class="ysfbenji Mbot-xl Ov-h" style="width: fit-content;"><div style="width: 300px;height: 250px;"></div></div></div>            </section>
+            </div>
+</section>
+
+<section class="Thm-override Thm-frosted-glass">
+
+<section id="legend" class="Mod No-m No-p yfa-overlay Bg-overlay" data-overlay-name="legend">
+     <header class="Hd Px-xxl Relative">
+        <h2 class="F-header Ptop-xxl">Details Legend</h2>
+        <span class="ysf-overlay-close F-icon Fz-sm Cur-p Absolute Topend Mend-lg Mtop-lg" href="">&#xe009;</span>
+    </header>
+
+    <section class="Bd Thm-inherit Px-xxl Py-lg" style="overflow-y: auto; height: 400px;">
+        <table class="Table Table-plain Fz-xxs" >
+<tr class="Bg-shade2"><td colspan="2" class="yspdetailttl"><b>Notes</b></td></tr>
+<tr><td>Rank: Projected</td><td>Player's 2026 projected season rank. Projection data provided by Yahoo Sports.</td></tr>
+<tr><td>Rank: Actual</td><td>Player's ranking based on stat filter selected.</td></tr>
+<tr><td><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-new" title="New player notes" aria-label="button">New Player Note</span></td><td>New player notes in the last 24 hours. Click to view notes and other information.</td></tr>
+<!--<tr><td><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-recent" title="Player notes" aria-label="button">Player Note</span></td><td>Player notes available. Click to view notes and other information.</td></tr> -->
+<tr><td><span class="ysf-player-icon ysf-player-icon-notes yfa-icon playernote-old" title="No new player Notes" aria-label="button">No new player Notes</span></td><td>No new player notes available. Click to view other information.</td></tr>
+<tr><td><span class="yfa-icon video-new">Video Playlist</span></td><td>New Fantasy Forecast video. Click to view video.</td></tr>
+<tr><td class="Va-top">*</td><td>This player's Fantasy Point total includes points not displayed on your roster page. These points come from categories not normally associated with this player's position (e.g., a kicker who throws a touchdown pass, a running back who blocks a kick, etc.)</td></tr>
+<tr class="Bg-shade2"><td colspan="2" class="yspdetailttl"><b>Player Status</b></td></tr><tr><td class="F-injury">D</td><td>Doubtful</td></tr>
+<tr><td class="F-injury">NA</td><td>Inactive: Coach's Decision or Not on Roster</td></tr>
+<tr><td class="F-injury">IR</td><td>Injured Reserve</td></tr>
+<tr><td class="F-injury">IR-R</td><td>Injured Reserve - Designated for Return</td></tr>
+<tr><td class="F-injury">NFI</td><td>Non-Football Injury</td></tr>
+<tr><td class="F-injury">NFI-A</td><td>Non-Football Injury (Active)</td></tr>
+<tr><td class="F-injury">NFI-R</td><td>Non-Football Injury (Reserve)</td></tr>
+<tr><td class="F-injury">O</td><td>Out</td></tr>
+<tr><td class="F-injury">PUP-P</td><td>Physically Unable to Perform (Preseason)</td></tr>
+<tr><td class="F-injury">PUP-R</td><td>Physically Unable to Perform (Regular Season)</td></tr>
+<tr><td class="F-injury">Q</td><td>Questionable</td></tr>
+<tr><td class="F-injury">COVID-19</td><td>Reserve: COVID-19</td></tr>
+<tr><td class="F-injury">CEL</td><td>Reserve: Commissioner Exempt List</td></tr>
+<tr><td class="F-injury">DNR</td><td>Reserve: Did Not Report</td></tr>
+<tr><td class="F-injury">EX</td><td>Reserve: Exemption</td></tr>
+<tr><td class="F-injury">RET</td><td>Reserve: Retired</td></tr>
+<tr><td class="F-injury">SUSP</td><td>Suspended</td></tr>
+<tr class="Bg-shade2"><td colspan="2" class="yspdetailttl"><b>Action</b></td></tr>
+<tr><td><a title="Add Player" href="#" class=" F-icon Fz-xs F-positive T-action-icon-add">&#xe035;</a></td><td>Add Player</td></tr>
+<tr><td><span class="noactionda-show F-icon Fz-xs F-disabled T-action-icon-disabled-add">&#xe035;</span></td><td>Add Player functionality is disabled</td></tr>
+<tr><td><a title="No moves left" href="#" class="noactionna-show F-icon Fz-xs F-negative T-action-icon-no-add">&#xe035;</a></td><td>No more roster moves available</td></tr>
+<tr><td><a title="Drop Player" href="#" class=" F-icon Fz-xs F-negative T-action-icon-drop">&#xe033;</a></td><td>Drop Player</td></tr>
+<tr><td><a title="Player is on can't cut list" href="#" class="noactioncc-show F-icon Fz-xs F-negative T-action-icon-cantcut">&#xe038;</a></td><td>Player on Can't Cut list</td></tr>
+<tr><td><a title="Propose Trade" href="#" class=" F-icon Fz-xs F-trade T-action-icon-trade">&#xe037;</a></td><td>Propose Trade</td></tr>
+<tr><td><a title="No trades left" href="#" class="noactionnt-show F-icon Fz-xs F-disabled T-action-icon-notrade">&#xe037;</a></td><td>No more trades available</td></tr>
+<tr><td><a title="The trade action is disabled" href="#" class="noactiondt-show F-icon Fz-xs F-disabled T-action-icon-disabled-trade">&#xe037;</a></td><td>Trade functionality is disabled</td></tr>
+<tr><td><a title="Actions locked by commissioner" href="#" class="noactionl-show F-icon Fz-xs F-disabled T-action-icon-locked">&#xe046;</a></td><td>Actions locked by commissioner</td></tr>
+<tr><td><a title ="Add to Watch List" href="#" class="watchn watchlist-action F-icon Fz-sm F-watch"  name="w-_0-0">&#xe061;</a></td><td>Add player to Watch List</td></tr>
+<tr><td><a title ="Remove from Watch List" href="#" class="watchw watchlist-action F-icon Fz-sm F-watch"  name="w-0-0">&#xe023;</a></td><td>Remove player from Watch List</td></tr>
+<tr><td><a title ="Watch List is not available" href="" class="noactiondw-notinleague disabled F-icon Fz-sm F-disabled"  name="w-0-0">&#xe061;</a></td><td>Watch List is not available</td></tr>
+</table>
+    </section>
+</section>
+
+
+
+<section id="stats_legend" class="Mod No-m No-p yfa-overlay Bg-overlay" data-overlay-name="stats_legend">
+     <header class="Hd Px-xxl Relative">
+        <h2 class="F-header Ptop-xxl">Stat Categories</h2>
+        <span class="ysf-overlay-close F-icon Fz-sm Cur-p Absolute Topend Mend-lg Mtop-lg" href="">&#xe009;</span>
+    </header>
+
+    <section class="Bd Thm-inherit Px-xxl Py-lg" style="overflow-y: auto; height: 400px;">
+        <table class="Table Table-plain Fz-xxs" >
+<tr class="Bg-shade Fz-xs"><td colspan="2">Offense &amp; Kickers:</td></tr>
+<tr class="Bg-shade"><td><b>Abbreviation</b></td><td><b>What it Means</b></td></tr>
+<tr><td>Pass Att</td><td>Passing Attempts</td></tr>
+<tr><td>Comp</td><td>Completions</td></tr>
+<tr><td>Inc</td><td>Incomplete Passes</td></tr>
+<tr><td>Pass Yds</td><td>Passing Yards</td></tr>
+<tr><td>Pass TD</td><td>Passing Touchdowns</td></tr>
+<tr><td>Int</td><td>Interceptions Thrown</td></tr>
+<tr><td>Sack</td><td>Times Sacked</td></tr>
+<tr><td>Rush Att</td><td>Rushing Attempts</td></tr>
+<tr><td>Rush Yds</td><td>Rushing Yards</td></tr>
+<tr><td>Rush TD</td><td>Rushing Touchdowns</td></tr>
+<tr><td>Rec</td><td>Receptions</td></tr>
+<tr><td>Rec Yds</td><td>Receiving Yards</td></tr>
+<tr><td>Rec TD</td><td>Receiving Touchdowns</td></tr>
+<tr><td>Ret Yds</td><td>Return Yards</td></tr>
+<tr><td>Ret TD</td><td>Return Touchdowns</td></tr>
+<tr><td>Off Fum Ret TD</td><td>Offensive Fumble Return Touchdowns</td></tr>
+<tr><td>2-PT</td><td>Two-point Conversions</td></tr>
+<tr><td>Fum</td><td>Fumble</td></tr>
+<tr><td>Fum Lost</td><td>Fumble Lost</td></tr>
+<tr><td>FG</td><td>Field Goal</td></tr>
+<tr><td>FGM</td><td>Field Goal Missed</td></tr>
+<tr class="Bg-shade Fz-xs"><td colspan="2">Defense:</td></tr>
+<tr class="Bg-shade"><td><b>Abbreviation</b></td><td><b>What it Means</b></td></tr>
+<tr><td>Pts Allow</td><td>Points Allowed</td></tr>
+<tr><td>Tack Solo</td><td>Solo Tackles</td></tr>
+<tr><td>Tack Ast</td><td>Assisted Tackles</td></tr>
+<tr><td>Pass Def</td><td>Passes Defended</td></tr>
+<tr><td>Sack</td><td>Sacks Recorded</td></tr>
+<tr><td>Int</td><td>Interceptions Made</td></tr>
+<tr><td>Fum Rec</td><td>Fumbles Recovered</td></tr>
+<tr><td>Fum Force</td><td>Fumbles Forced</td></tr>
+<tr><td>TD</td><td>Touchdowns</td></tr>
+<tr><td>Safe</td><td>Safeties</td></tr>
+<tr><td>Blk Kick</td><td>Blocked Kicks</td></tr>
+<tr><td>Ret Yds</td><td>Return Yards</td></tr>
+<tr><td>Ret TD</td><td>Return Touchdowns</td></tr>
+</table>
+    </section>
+</section>
+
+<section id="positions_legend" class="Mod No-m No-p yfa-overlay Bg-overlay" data-overlay-name="positions_legend">
+     <header class="Hd Px-xxl Relative">
+        <h2 class="F-header Ptop-xxl">Positions Legend</h2>
+        <span class="ysf-overlay-close F-icon Fz-sm Cur-p Absolute Topend Mend-lg Mtop-lg" href="">&#xe009;</span>
+    </header>
+
+    <section class="Bd Thm-inherit Px-xxl Py-lg" style="overflow-y: auto; height: 400px;">
+        <table class="Table Table-plain Fz-xxs" >
+ <tr class="Bg-shade">
+  <td ><b>Pos</b></td>
+  <td><b>What it Means</b></td>
+  <td><b>Who is Eligible</b></td>
+ </tr>
+ <tr>
+  <td>QB</td>
+  <td>Quarterback</td>
+  <td>Only quarterbacks</td>
+ </tr>
+ <tr>
+  <td>RB</td>
+  <td>Running Back</td>
+  <td>Only running backs</td>
+ </tr>
+ <tr>
+  <td>WR</td>
+  <td>Wide Receiver</td>
+  <td>Only wide receivers</td>
+ </tr>
+ <tr>
+  <td>TE</td>
+  <td>Tight End</td>
+  <td>Only tight ends</td>
+ </tr>
+ <tr>
+  <td>W/R</td>
+  <td>Wide Receiver/Running Back</td>
+  <td>Any wide receiver or running back</td>
+ </tr>
+ <tr>
+  <td>W/T</td>
+  <td>Wide Receiver/Tight End</td>
+  <td>Any wide receiver or tight end</td>
+ </tr>
+  <tr>
+  <td>Q/WR/RB/TE</td>
+  <td>Quarterback/Wide Receiver/Running Back/Tight End</td>
+  <td>Any quarterback, wide receiver, running back or tight end</td>
+ </tr>
+  <tr>
+  <td>WR/RB/TE</td>
+  <td>Wide Receiver/Running Back/Tight End</td>
+  <td>Any wide receiver, running back or tight end</td>
+ </tr>
+ <tr>
+  <td>K</td>
+  <td>Kicker</td>
+  <td>Only kickers</td>
+ </tr>
+ <tr>
+  <td>DEF</td>
+  <td>Defensive Team</td>
+  <td>Only team defenses</td>
+ </tr>
+
+ <tr>
+  <td>D</td>
+  <td>Defensive Player</td>
+  <td>Any defensive player</td>
+ </tr>
+ <tr>
+  <td>DL</td>
+  <td>Defensive Lineman</td>
+  <td>Only defensive linemen</td>
+ </tr>
+ <tr>
+  <td>DB</td>
+  <td>Defensive Back</td>
+  <td>Only defensive backs</td>
+ </tr>
+  <tr>
+  <td>LB</td>
+  <td>Linebacker</td>
+  <td>Only linebackers</td>
+ </tr>
+  <tr>
+  <td>CB</td>
+  <td>Corner Back</td>
+  <td>Only corner backs</td>
+ </tr>
+  <tr>
+  <td>S</td>
+  <td>Safety</td>
+  <td>Only safeties</td>
+ </tr>
+ <tr>
+  <td>BN</td>
+  <td>Bench</td>
+  <td>Any player</td>
+ </tr>
+ </table>
+    </section>
+</section>
+
+</section>
+<section id="roster-notice-overlay" class="Thm-inherit Overlay P-xxl" data-overlay-name="roster-notice-overlay" data-overlay-width="350">
+    <div class="No-p">
+        <span class="ysf-overlay-close F-icon Fz-sm Cur-p Absolute Topend Mend-lg Mtop-lg">&#xe009; </span>
+        <p id="roster-notice-overlay-text"></p>
+    </div>
+</section>
+<script type="text/javascript">
+var canTime = window.console && console.time;
+if(canTime) { console.time("boot"); }
+
+
+
+YSF.use( "node-base", "ysf-overlay", "ysf-rosterswap-manager", "ysf-tout", "ysf-xhr", "ysp-i13n", "ysf-ads", function(Y) {
+    if(canTime) { console.time("init"); }
+
+    var EV_ROSTER_CHANGED = "rosterswapmanager:modified",
+        EV_ROSTER_SAVING = "rostermanager:saving",
+        EV_ROSTER_SAVED = "rosterswapmanager:saved",
+        EV_ROSTER_SAVE_ERROR = "rosterswapmanager:saveerror",
+        EV_ROSTER_SAVE_NOTICE = "rosterswapmanager:savenotice",
+        EV_DIRTY_CHANGE = "rosterswapmanager:dirtyChange",
+        EV_ROSTER_SAVE_DEFERRED = "rosterswapmanager:savedeferred",
+        EV_ROSTER_CONFIRM_NEEDED = 'rosterswapper:confirmneeded';
+
+
+    Y.namespace("Roster");
+
+    Y.Roster.adPositions = [];
+    Y.Roster.adsRegistered = false;
+    Y.Roster.saveBtns = Y.all(".roster-save-btn");
+    Y.Roster.cancelBtns = Y.all(".roster-cancel-btn");
+    Y.Roster.tout = new Y.Fantasy.Tout();
+    Y.Roster.dndStatusNode = Y.one("#dnd-status");
+    Y.Roster.teamNotesNode = Y.one('#teamnotes .teamnotes-content');
+    Y.Roster.prevUnusedRosterSpots = Y.Roster.teamNotesNode ? (parseInt(Y.Roster.teamNotesNode.getData("unused-roster-spots"), 10) || 0) : 0;
+
+
+function nextUpdateInterval() {
+  var updateNodes = Y.all(".rostersave-msg .countdown"),
+      now;
+
+  if(updateNodes.size()) {
+     now = parseInt(updateNodes.item(0).getHTML(), 10);
+     now -= 1;
+     updateNodes.setHTML(now);
+  }
+  else {
+    stopUpdateInterval();
+  }
+}
+
+function startUpdateInterval() {
+  stopUpdateInterval();
+  Y.Roster.updateInterval = Y.later(1000, this, nextUpdateInterval, null, true);
+}
+
+function stopUpdateInterval() {
+  if(Y.Roster.updateInterval) {
+    Y.Roster.updateInterval.cancel();
+  }
+}
+
+function getOldState() {
+  if(Y.Roster.manager && Y.Roster.manager.isDirty()) {
+    return Y.Roster.manager.getInternalState();
+  }
+}
+
+function onReset(e) {
+  if(Y.Roster.manager && Y.Roster.manager.get("dnd") === false) {
+    e.halt();
+    Y.Roster.manager.set("dirty", false);
+    Y.Fantasy.Mod.reload( "#team-roster" );
+  }
+}
+
+function getDndTypeFromDOM() {
+  var dndNode, dndType;
+
+  dndNode = Y.one("#dnd-status label#classic input")
+  if(dndNode && dndNode.get("checked")) {
+    dndType = false;
+  }
+  else {
+    dndType = true;
+  }
+
+  return dndType;
+
+}
+
+function changeBtnState( enabled ) {
+    if(enabled) {
+      Y.Roster.saveBtns.removeClass("Btn-disabled");
+      Y.Roster.saveBtns.addClass("Btn-primary");
+      Y.Roster.cancelBtns.removeClass("Btn-disabled");
+    }
+    else {
+      Y.Roster.saveBtns.addClass("Btn-disabled");
+      Y.Roster.saveBtns.removeClass("Btn-primary");
+      Y.Roster.cancelBtns.addClass("Btn-disabled");
+    }
+}
+
+
+function initRosterListeners() {
+    Y.on(EV_ROSTER_CHANGED, function(e) {
+        Y.log("EV_ROSTER_CHANGED triggered: " + e.description, "info", "team_roster_edit");
+        Y.Roster.tout.displayTout({"message": e.description});
+    });
+
+    Y.on(EV_ROSTER_SAVING, function(e) {
+        Y.log("EV_ROSTER_SAVING triggered: Saving roster changes...", "info", "team_roster_edit");
+        var messageNodes = Y.all(".rostersave-msg");
+        if (messageNodes) {
+            stopUpdateInterval();
+            messageNodes.removeClass("saved");
+            messageNodes.removeClass("saved-error");
+            messageNodes.setHTML("Saving...");
+        }
+    });
+
+    Y.on(EV_ROSTER_SAVED, function(e) {
+        Y.log("EV_ROSTER_SAVED triggered: All changes saved.", "info", "team_roster_edit");
+        var messageNodes = Y.all(".rostersave-msg"),
+            projected_pts_week = e.projected_pts_week,
+            projected_pts_matchup = e.projected_pts_matchup,
+            unusedRosterSpots = e.unused_roster_spots || 0;
+
+        if (messageNodes) {
+            stopUpdateInterval();
+            messageNodes.replaceClass("saved-error", "saved");
+            messageNodes.setHTML("All changes saved");
+            if (projected_pts_week) {
+                Y.all(".proj-pts-week").setHTML(projected_pts_week);
+            }
+            if (projected_pts_matchup) {
+                Y.all(".proj-pts-matchup").setHTML(projected_pts_matchup);
+            }
+        }
+
+        if (Y.Roster.teamNotesNode) {
+            if (Y.Roster.prevUnusedRosterSpots !== unusedRosterSpots) {
+                var teamModule = Y.Fantasy.Mod.getModule("#teamnotes");
+                var fn = teamModule.get("triggerHandler");
+                fn.apply(Y.Roster.teamNotesNode, [null, teamModule]);
+            }
+
+            Y.Roster.prevUnusedRosterSpots = unusedRosterSpots;
+        }
+    });
+
+    Y.on(EV_ROSTER_SAVE_ERROR, function(e) {
+        Y.log("EV_ROSTER_SAVE_ERROR triggered: " + e.title, "error", "team_roster_edit");
+        var messageNodes = Y.all(".rostersave-msg"),
+            text = e.title || "Roster changes unsaved";
+        if (messageNodes) {
+            stopUpdateInterval();
+            messageNodes.replaceClass("saved", "saved-error");
+            messageNodes.setHTML(text);
+            if (e.code !== "0") {
+                Y.Roster.tout.displayTout({"message": text, "error": true});
+            }
+            changeBtnState(true);
+        }
+    });
+
+    Y.on(EV_ROSTER_SAVE_DEFERRED, function(e) {
+        Y.log("EV_ROSTER_SAVE_DEFERRED triggered: Saving deferred for " + e.when + " seconds.", "info", "team_roster_edit");
+        var messageNodes = Y.all(".rostersave-msg"),
+            message = "Saving in <span class='countdown'>{when}</span> seconds. Press Save to submit now.";
+
+        message = Y.Lang.sub(message, e);
+        if (messageNodes) {
+            messageNodes.removeClass("saved");
+            messageNodes.removeClass("saved-error");
+            messageNodes.setHTML(message);
+            startUpdateInterval();
+        }
+    });
+
+    Y.on(EV_ROSTER_SAVE_NOTICE, function(e) {
+        Y.one("#roster-notice-overlay-text").setHTML(e.title);
+        Y.fire("ysfoverlay:open",{"overlayname": "roster-notice-overlay"});
+    });
+
+    Y.on(EV_ROSTER_SAVE_DEFERRED, function(e) {
+      var messageNodes = Y.all(".rostersave-msg"),
+          message = "Saving in <span class='countdown'>{when}</span> seconds. Press Save to submit now.";
+
+      message = Y.Lang.sub(message, e);
+      if(messageNodes) {
+        messageNodes.removeClass("saved");
+        messageNodes.removeClass("saved-error");
+        messageNodes.setHTML(message);
+        startUpdateInterval();
+      }
+    });
+
+    Y.once("ysfoverlay:overlayclosed", function(e) {
+      if(e.overlayname === "whats-this") {
+        if(Y.Roster.manager) {
+          Y.Roster.manager.save();
+        }
+      }
+    });
+
+    if(Y.one("#roster-edit-form")) {
+      Y.one("#roster-edit-form").on("reset", onReset);
+    }
+}
+
+function initRosterManager() {
+    Y.log("Initializing Roster Manager...", "info", "team_roster_edit");
+    var rosterState,
+        dndType,
+        managerNode = Y.one(".ysf-rosterswap-manager"),
+        rm;
+
+    managerNode.setAttribute("data-is-editable", "true");
+
+    rosterState = getOldState();
+
+    if(Y.Roster.manager) {
+
+      Y.Roster.manager.destroy();
+      Y.Roster.manager = null;
+    }
+
+    if(rosterState && Y.Lang.isBoolean( rosterState.dnd) ) {
+      dndType = rosterState.dnd;
+    }
+    else {
+      dndType = getDndTypeFromDOM();
+    }
+
+    Y.Roster.manager = new Y.Fantasy.RosterSwapManager({
+          "container": managerNode,
+          "swapmethod": "target",
+           "dllabel": "",
+           "dllong": "",
+           "dlslots": 0,
+           "dnd": dndType,
+           "extra_pos": {"IR":{"label":"IR","labelall":"IRall","long":"Injured Reserve"}},
+           "useDelegate": true,
+           "autosave": true,
+           "throttle": 0,
+           "is_highscore": false    }, rosterState);
+
+    Y.Roster.manager.on(EV_DIRTY_CHANGE, function(e) {
+        Y.log("EV_DIRTY_CHANGE triggered: Dirty state changed to " + e.newVal, "info", "team_roster_edit");
+        var messageNodes = Y.all(".rostersave-msg");
+        if (messageNodes && e.newVal) {
+            messageNodes.removeClass("saved-error").removeClass("saved");
+            messageNodes.setHTML(" ");
+        }
+        changeBtnState(e.newVal);
+    });
+
+    changeBtnState(Y.Roster.manager.get("dirty"));
+}
+
+
+function comscoreBeacon(space_id) {
+  if(Y.Lang.isFunction(Y.sendComscoreEvent)) {
+    Y.sendComscoreEvent(space_id, encodeURIComponent(document.location.href));
+  }
+}
+
+
+function initStatNavListeners() {
+    window.onbeforeunload = function(e) {
+      var reason = "You roster contains unsaved changes. Press 'Stay on Page' if you'd like to save your changes before continuing.";
+      if(Y.Roster.manager.get("dirty") && Y.Roster.manager.get("nag")) {
+        if (e) {
+            e.preventDefault();
+            e.returnValue = reason;
+        }
+        return reason;
+      }
+    };
+
+  Y.on("yfamodule:displayudpate", function(e) {
+    var rosterModule = Y.one("#team-roster");
+
+    if(e.module === rosterModule) {
+        initRosterManager();
+    }
+
+    var space_id = YUI.Fantasy.SpaceIds.getSpaceId();
+    comscoreBeacon( space_id );
+  });
+
+  Y.on("yfamodule:switchtab", function(e) {
+    var execFunc,
+        manager = Y.Roster.manager,
+        doSave, doFunc, msHandler;
+
+    if(manager && Y.one(e.displayTarget) === manager.get("container")) {
+      e.halt();
+      execFunc = e.func;
+
+
+
+      if(manager.get("dnd")) {
+        doSave = manager.isDirty();
+        doFunc = !doSave;
+      }
+      else {
+        manager.saveInternalState();
+        doSave = false;
+      }
+
+      if(doSave) {
+
+        manager.once([EV_ROSTER_SAVED,EV_ROSTER_SAVE_ERROR], function() {
+          execFunc();
+        });
+        manager.save();
+
+      }
+      else {
+        execFunc();
+      }
+    }
+  });
+}
+
+
+function initDnDSwitch() {
+  var dndStatusNode = Y.Roster.dndStatusNode;
+
+  if (dndStatusNode) {
+
+    dndStatusNode.setStyle("visibility", "visible");
+
+    dndStatusNode.delegate("click", function(e) {
+      if(Y.Roster.manager) {
+        if(this.get("value") === "classic") {
+            Y.log("switched to classic mode");
+            Y.Roster.manager.set("dnd", false);
+
+        }
+        else {
+            Y.log("switched to dnd");
+            Y.Roster.manager.set("dnd", true);
+        }
+      }
+    }, "input[type=radio]");
+  }
+}
+
+
+
+    initRosterListeners();
+    initDnDSwitch();
+    initRosterManager();
+    initStatNavListeners();
+
+    // Confirmation overlay wiring (only active if markup exists)
+    (function attachSwapConfirm() {
+        var overlayNode = Y.one('#roster-swap-confirm-overlay');
+        if (!overlayNode) { return; }
+        var pending = null;
+
+        function extractAvatar(row) {
+            if (!row) { return null; }
+            var img = row.one('td.player img, .player img');
+            return img ? '<img style="object-fit: contain;object-position: top;" class="Avatar-lg" src="' + img.getAttribute('src') + '" alt="">' : '<div class="SwapConfirm-avatar--placeholder"></div>';
+        }
+
+        function fillPanel(panelPrefix, row, pts) {
+            var avatarNode = Y.one('#' + panelPrefix + '-avatar');
+            var ptsNode = Y.one('#' + panelPrefix + '-points');
+            if (avatarNode) { avatarNode.setHTML(extractAvatar(row)); }
+            if (ptsNode) { ptsNode.setHTML(pts !== null ? pts + ' pts' : '--'); }
+        }
+
+        Y.on(EV_ROSTER_CONFIRM_NEEDED, function(e) {
+            pending = e;
+
+            var fromRow = e.fromRow || null;
+            var toRow   = e.toRow || null;
+            var swapAction   = e.swapAction || null;
+
+            var currentPts = fromRow.getAttribute('data-curr-pts');
+            var projPts = toRow.getAttribute('data-proj-max');
+
+            // Hide trade icon and bench player if moving player to IL with swapAction 'toEmptyExtraFromPos'
+            var projSection = Y.one('#swap-confirm-proj');
+            var tradeIcon = Y.one('#roster-swap-confirm-overlay .F-icon[title="Trade"]');
+
+            if (swapAction && swapAction === 'toEmptyExtraFromPos') {
+                if (projSection) { projSection.setStyle('display', 'none'); }
+                if (tradeIcon) { tradeIcon.setStyle('display', 'none'); }
+            } else {
+                if (projSection) { projSection.setStyle('display', ''); }
+                if (tradeIcon) { tradeIcon.setStyle('display', ''); }
+            }
+
+            fillPanel('swap-confirm-current', fromRow, currentPts);
+            fillPanel('swap-confirm-proj', toRow, projPts);
+
+            Y.fire('ysfoverlay:open', {"overlayname":"roster-swap-confirm-overlay"});
+        });
+
+        var okBtn = Y.one('#roster-swap-confirm-ok'),
+            cancelBtn = Y.one('#roster-swap-confirm-cancel');
+
+        if (okBtn) {
+            okBtn.on('click', function() {
+                if (pending && pending.proceed) { pending.proceed(); }
+                pending = null;
+                Y.fire('ysfoverlay:close', {"overlayname":"roster-swap-confirm-overlay"});
+            });
+        }
+        if (cancelBtn) {
+            cancelBtn.on('click', function() {
+                if (pending && pending.cancel) { pending.cancel(); }
+                pending = null;
+                Y.fire('ysfoverlay:close', {"overlayname":"roster-swap-confirm-overlay"});
+            });
+        }
+        Y.on('ysfoverlay:overlayclosed', function(e) {
+            if (e.overlayname === 'roster-swap-confirm-overlay' && pending) {
+                if (pending.cancel) { pending.cancel(); }
+                pending = null;
+            }
+        });
+    })();
+
+    if(canTime) {
+      console.timeEnd("boot");
+      console.timeEnd("init");
+    }
+
+  });
+
+//Y.on("contentready", init, "#yspmain");
+
+</script>
+
+<script type="text/javascript">
+YSF.use("node", "event", "ysf-overlay", "transition", function(Y) {
+  var Att = false;
+
+  //have we seen before
+  var showHelp = Att ? Att : false;
+  //if so display it now
+  if(showHelp === true) {
+    Y.on("available",  function(e) {
+      Y.fire("ysfoverlay:open",{"overlayname": "whats-this"});
+    },"#whats-this");
+  }
+
+ function hideEl(el) {
+  el.transition({
+    easing: "linear",
+    duration: 0.5,
+    opacity: 0
+  },function() {
+      this.hide();
+  });
+ }
+
+ function showEl(el) {
+  el.show();
+  el.transition({
+    easing: "linear",
+    duration: 0.5,
+    opacity: 100
+  });
+
+ }
+
+ var animEventHandle,
+ carousel = Y.one(".overlay-carousel");
+ if(carousel !== null) {
+   var items = carousel.all("div"),
+   cur = items.item(0);
+
+  //init
+  items.each(function(e) {
+    items.setStyle("opacity",0);
+  });
+  showEl(cur);
+
+   //EVENT shown
+   Y.on("ysfoverlay:overlayopened", function(e) {
+    //start animation
+    Y.later(1000, this, function(e) {
+      animEventHandle = Y.later(3000, this, function(e) {
+        if(carousel !== null) {
+          var next = items.item((items.indexOf(cur)+1 >= items.size()) ? 0 : items.indexOf(cur)+1);
+          hideEl(cur);
+          showEl(next);
+          cur = next;
+        }
+
+      }, null, true);
+    }, null, false);
+   }, {"overlayname": "whats-this"});
+
+  //closed, remove dat animation
+  Y.on("ysfoverlay:overlayclosed", function(e) {
+   //stop animation
+   animEventHandle.cancel();
+   //reset to first showing
+   if(carousel !== null) {
+    hideEl(cur);
+    cur = items.item(0);
+    showEl(cur);
+   }
+  }, {"overlayname": "whats-this"});
+}
+});
+
+</script>
+<div id="hybrid_entry_point" class="Atomic Relative"></div>
+<script type="text/javascript">
+    var leagueId = 424242;
+    var teamId = '9';
+    var date = '2026-09-13';
+    var week = 2;
+    var views = ["sit_start","add_drop","trade"];
+    var isWeekGame = true;
+    var isPremiumUser = false;
+    var spaceId = "782200906";
+    var sec = "suggestions-team";
+    var guid = "GUIDREDACTEDGUIDREDACTED00";
+    var showFelo = false;
+    var features = [];
+
+    var config = {
+        targetContainerId: 'hybrid_entry_point',
+        sec: sec,
+        sportCode: "nfl",
+        env: "prod",
+        teamId: teamId,
+        leagueId: leagueId,
+        isPremiumUser: isPremiumUser,
+        gameId: "470",
+        date: date,
+        week: week,
+        isWeekGame: isWeekGame,
+        views: views,
+        spaceId: spaceId,
+        showFelo: showFelo,
+        guid: guid,
+        features: features
+    }
+    window.bootstrapPremiumSuggestionsEntryPoints && window.bootstrapPremiumSuggestionsEntryPoints(config);
+</script>
+</div></div></div></section><div style="" id="yspsub" class="Thm-repaint"></div></div><div style="" id="yspfootercontent" class=" Page-footercontent"></div></div><div style="" id="yspcontentchangeview" class=""></div><footer style="" id="yspcontentfooter" class="Page-ft Thm-repaint D-tb W-100"><div id="unifiedemail" class="Atomic Relative" style="z-index: 999999"></div>
+<script type="text/javascript">
+var emailNode = document.getElementById('unifiedemail');
+
+function updateEmail (value) {
+    var emailElement = document.getElementById('email');
+    if (emailElement) {
+        emailElement.value = value;
+        emailElement.size = value.length;
+    }
+}
+
+window.bootstrapUnifiedEmail && window.bootstrapUnifiedEmail({
+    rootNode: emailNode,
+    isSignedIn: true,
+    env: 'prod',
+    updateEmailFunc: updateEmail,
+    gameTitle: "Fantasy Football",
+    gameType: 'full'
+});
+
+// NOTE: We want to try to start up once we're ready on any page we are on, to see if it is users first time
+YSF.use('node', 'event', function (Y) {
+    Y.on('domready', function (e) {
+        window.showUnifiedEmail && window.showUnifiedEmail({
+            skipPreferredEmailCheck: false,
+            skipElapsedTimeCheck: false
+        });
+    });
+});
+</script><div class="My-xxl Ta-c">
+    <div style="min-height: ;" class="Tst-adlocation-btm_center">        <div id="ad_btm_center" class="ysfbenji M-a Ov-h" style="width: fit-content;"><div style="width: 970px;height: 250px;"></div></div></div></div>
+<div id="yspfooter">
+	<div id="yspcopyright" class="Thm-inherit Fz-xxs Ta-c">
+        <div id="nfl-footer" class="Bdrtop Py-xxl">
+    <ul>
+        <li class="Inlineblock">Yahoo Sports - NBC Sports Network</li>
+        <li class="Inlineblock">- <a href="https://legal.yahoo.com/us/en/yahoo/terms/product-atos/paidfantasy/index.html" class="F-link">Paid Fantasy Terms</a></li>
+        <li class="Inlineblock">- <a href="https://yahoo.uservoice.com/forums/206158?auth=yahoo" class="F-link">Feedback</a></li>
+        <li class="Inlineblock">-&nbsp;<a href="https://guce.yahoo.com/terms?locale=en-US" id="privacy-link-terms-link" class="F-link">Terms</a> and <a href="https://guce.yahoo.com/privacy-policy?locale=en-US" id="privacy-link-privacy-link" class="F-link">Privacy Policy</a></li>&nbsp;<li class="Inlineblock">-&nbsp;<a href="https://guce.yahoo.com/state-controls?locale=en-US&state=OR" id="privacy-link-privacy-choices" class="F-link">Your Privacy Choices<img src="https://s.yimg.com/dv/static/siteApp/img/privacy-choice-control.png" class="" alt="" style="vertical-align: bottom; margin-left: 1px;" width="24" height="12" /></a></li>&nbsp;        <li class="Inlineblock">- <a href="https://legal.yahoo.com/us/en/yahoo/privacy/adinfo/index.html" class="F-link">About Our Ads</a></li>
+                <li class="Inlineblock">- <a href="https://help.yahoo.com/kb/index?locale=en_US&page=product&y=PROD_SPORTS_FAN_FOOTUS" class="F-link">Help</a></li>
+    </ul>
+    <p>Certain Data by Sportradar, Rotowire, FTN, BAKER Engine and THE BLITZ</p>    <p>Guillotine trademarks are used with Fantasy Life's permission.</p>
+    <p>
+       &copy; 2026 Yahoo Fantasy Sports LLC. All rights reserved.
+    </p>
+</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+YSF.use('event-hover',  function(Y) {
+	var mainNavLis = Y.all('.Nav-h .Navitem, .Nav-h > ul > li');
+	mainNavLis.on('hover',
+		
+		// Mouseover
+		function() {
+		 	var li_subnav;
+
+		 	// Add Hover class to nav li
+		 	this.addClass('Hover');
+		 	
+		 	// Add class to li's subnav
+		 	li_subnav = this.one('.Dropdown');
+		 	if (li_subnav) {
+		 		li_subnav.replaceClass('Hidden', 'Hover');
+		 	}
+		},
+
+		// Mouseout
+		function() {
+		 	var li_subnav;
+
+		 	// remove class from nav li
+		 	this.removeClass('Hover');
+			
+		 	// remove class from li's subnav
+		 	li_subnav = this.one('.Dropdown');
+			if (li_subnav) {
+		 		li_subnav.replaceClass('Hover', 'Hidden');
+		 	}
+		}
+	);
+
+	var mainNavTitle = Y.all('.Nav-h > .Navitem > a');
+
+	// Handle keyboard focus
+	mainNavTitle.on('focus',
+		function(e) {
+			var el = e.target;
+			var parentLi = el?.ancestor('.Navitem');
+			var li_subnav = parentLi?.one('.Dropdown');
+			if (li_subnav) {
+				// Add Hover class to nav li
+				parentLi.addClass('Hover');
+				// Add class to li's subnav
+				li_subnav.replaceClass('Hidden', 'Hover');
+			}
+		}
+	);
+});
+
+</script><script charset="utf-8" type="text/javascript" language="javascript">
+YSF.use("node", "event", "ysf-overlay", "ysf-tout", "ysf-cors", "ysf-ads", function(Y) {
+    var noteSelector = 'a.playernote[data-ys-playerid]';
+    var OVERLAY_NAME = 'react-playernote-overlay';
+    var OVERLAY_CONFIG = {"overlayname": OVERLAY_NAME};
+    var playerNoteNode;
+    var unmount;
+    var PLAYERNOTE_AD_POS = "LREC-1";
+    var ad_item;
+    var tout = new Y.Fantasy.Tout();
+    const i13n = window.benji?.getI13N?.();
+
+    function closePlayerNote() {
+        Y.fire("ysfoverlay:close", OVERLAY_CONFIG);
+    }
+
+    function onNavigationLoad () {
+        //Comscore Beacon
+        YSF.use('ysp-i13n', function(Y) {
+            if(typeof(YSF.sendComscoreEvent) === 'function') {
+                YSF.sendComscoreEvent(YUI.Fantasy.SpaceIds.getSpaceId("playernote"), encodeURIComponent(document.location.href))
+            }
+        });
+
+                        if (window.benji) {
+            var position = 'react-playernotes';
+            var position_name = position + '-' + PLAYERNOTE_AD_POS;
+
+            // If we've already rendered this ad, we just refresh
+            if (YUI.Sports.Ads.isBenjiElementActive(position, position_name)) {
+                try {
+                    benji.refresh([ position_name ], {
+                        duration: 30,
+                        limit: 30,
+                        tabFocus: {
+                            outOfFocusDuration: 3
+                        }
+                    });
+                } catch (error) {
+                    // benji broke, oh well
+                }
+            } else {
+                // We need to render it for the first time
+                try {
+                    benji.render({
+                        [ position_name ]: {
+                            id: position_name,
+                            path: '/22888152279/us/ysports/fan/dt/us_ysports_fan_dt_top_right',
+                            size: [[300,250]],
+                            region: 'viewer',
+                            kvs: {
+                                loc: 'top_right'
+                            }
+                        }
+                    });
+                } catch (error) {
+                    // benji broke, oh well
+                }
+
+                // Remember it was rendered for this page load
+                YUI.Sports.Ads.registerBenjiAd(position, position_name);
+            }
+        }         }
+
+    function optOut () {
+        Y.Fantasy.rapid.beaconClick('playercard', 'Opt Out', 0);
+        Y.Fantasy.Cors('https://pub-api-rw.fantasysports.yahoo.com/fantasy/v2/users;use_login=1/user_experiment_buckets?crumb=fantasy_apis|aSxmeiVK27f', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/xml' },
+            data: '<fantasy_content><bucket_name>player_card_opted_in</bucket_name><action>opt_out</action></fantasy_content>',
+            xdr: {
+                use: 'native',
+                credentials: true
+            },
+            on: {
+                success: function () {
+                    tout.displayTout({
+                        "message" : 'Opted out. Refreshing...',
+                        "error"   : false
+                    });
+                    window.location.reload();
+                },
+                failure: function () {
+                    tout.displayTout({
+                        "message" : 'Something went wrong. Please try again.',
+                        "error"   : true
+                    });
+                }
+            }
+        });
+    }
+
+    function showPlayerNote (node) {
+        var playerId = node.getData('ys-playerid');
+        var view = node.getAttribute('data-ys-playernote-view') || 'gamelog';
+        if (view === 'notes' || view === 'video') { // Notes and video are old ones no longer supported, so if that, also go to the default
+            view = 'gamelog';
+        }
+        renderNote(playerId, view);
+        if (i13n) {
+            window.benji?.updateI13N?.({ ...i13n, pd: 'player_card'})
+        }
+    }
+
+    function renderNote (playerId, view) {
+        var allPlayerId = [];
+        Y.all(noteSelector).each(function playersNoteItr</table></body></html>

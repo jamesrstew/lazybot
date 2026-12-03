@@ -1,0 +1,57 @@
+[project]
+name = "lazybot-engine"
+version = "0.1.0"
+description = "Deterministic decision engine for lazybot, an autonomous Yahoo fantasy football manager"
+authors = [{ name = "lazybot contributors" }]
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "fastapi (>=0.115)",
+    "uvicorn[standard] (>=0.32)",
+    "pydantic (>=2.9)",
+    "pydantic-settings (>=2.6)",
+    "sqlmodel (>=0.0.22)",
+    "psycopg[binary] (>=3.2)",
+    "alembic (>=1.14)",
+    "httpx (>=0.28)",
+    "tenacity (>=9.0)",
+    "apscheduler (>=3.11,<4)",
+    "numpy (>=2.1)",
+    "pandas (>=2.2)",
+    "pyarrow (>=18.0)",
+    "scipy (>=1.14)",
+    "structlog (>=24.4)",
+    "typer (>=0.15)",
+    "xmltodict (>=0.14)",
+    "python-multipart (>=0.0.20)",
+]
+
+[project.scripts]
+fbot = "fantasy_bot.cli:app"
+
+[tool.poetry]
+packages = [{ include = "fantasy_bot" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3"
+pytest-asyncio = ">=0.24"
+ruff = ">=0.8"
+respx = ">=0.22"
+httpx = "^0.28.1"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+# Alembic writes these, and reformatting a migration to satisfy a linter risks
+# editing the schema change itself. They are reviewed on generation instead.
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

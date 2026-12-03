@@ -1,0 +1,163 @@
+# An alarm clock, not an executor. It never fixes anything and never retries a
+# job — it asserts the engine is alive and acting, and pages loudly when it
+# isn't. Recovery is deliberate and human.
+name: Watchdog
+
+on:
+  schedule:
+    # 15:20 UTC = 8:20 AM PDT / 7:20 AM PST. After the 7:05 AM PT session-health
+    # heartbeat it reads, and at least an hour before the 9:30 AM PT Sunday
+    # sweep, so a dead engine is caught while there is still time to set a
+    # lineup by hand. UTC-only, so it shifts an hour against the engine's
+    # Pacific jobs on November 1; this one time satisfies both orderings in both
+    # regimes (15 minutes after the heartbeat in PST, 70 before the sweep in
+    # PDT). packages/engine/tests/test_schedule_times.py reads this line and
+    # checks both — change it there, not by eye.
+    - cron: '20 15 * * *'
+  workflow_dispatch:
+
+# Nothing here writes to the repository; the token needs no scope at all.
+permissions: {}
+
+jobs:
+  probe:
+    # Opt-in per deployment: set the repository variable WATCHDOG_ENABLED=true
+    # once the four secrets below exist. Without it, a fork (or the upstream
+    # repo, which deploys nothing) skips cleanly instead of failing every day.
+    if: vars.WATCHDOG_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # Configuration is checked BEFORE the probe, because a watchdog that
+      # cannot page is worse than no watchdog: it occupies the slot reserved for
+      # the thing that tells you the bot is dead.
+      #
+      # On its first and only scheduled run (2026-09-14) not one of these four
+      # secrets was set on the repository. The probe read "${ENGINE_URL}/health"
+      # as "/health", curl rejected it for having no host, and that was reported
+      # as "Engine /health unreachable" — an engine outage, which it was not; the
+      # engine was healthy throughout. The alert step then tried to page with an
+      # empty bot token, got a 404 from Telegram, and died before sending
+      # anything. The only trace was a red run nobody is subscribed to.
+      #
+      # So: name the missing secrets, say plainly that this is configuration and
+      # not an outage, and do not attempt an alert that provably cannot be
+      # delivered.
+      - name: Verify the watchdog is configured to page
+        env:
+          ENGINE_URL: ${{ secrets.ENGINE_URL }}
+          ENGINE_API_KEY: ${{ secrets.ENGINE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -uo pipefail
+          missing=""
+          [ -n "$ENGINE_URL" ]         || missing="$missing ENGINE_URL"
+          [ -n "$ENGINE_API_KEY" ]     || missing="$missing ENGINE_API_KEY"
+          [ -n "$TELEGRAM_BOT_TOKEN" ] || missing="$missing TELEGRAM_BOT_TOKEN"
+          [ -n "$TELEGRAM_CHAT_ID" ]   || missing="$missing TELEGRAM_CHAT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Watchdog is not configured: missing repository secret(s):${missing}."
+            echo "::error::This is a CONFIGURATION failure, not an engine outage — the engine was never probed."
+            echo "::error::Set them with: gh secret set <NAME> --repo ${{ github.repository }}"
+            exit 1
+          fi
+
+          # The token is validated here, ahead of the work, per AGENTS.md — not
+          # inside the alert step, where it is only exercised on the day
+          # something else has already gone wrong and a dead token turns a page
+          # into silence.
+          curl -fsS --max-time 15 \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe" >/dev/null \
+            || { echo "::error::TELEGRAM_BOT_TOKEN is set but rejected by Telegram — the watchdog cannot page."; exit 1; }
+
+      - name: Probe engine health and Yahoo connectivity
+        id: probe
+        env:
+          ENGINE_URL: ${{ secrets.ENGINE_URL }}
+          ENGINE_API_KEY: ${{ secrets.ENGINE_API_KEY }}
+        run: |
+          set -uo pipefail
+          fail() { echo "detail=$1" >> "$GITHUB_OUTPUT"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          health=$(curl -fsS --max-time 20 "${ENGINE_URL}/health" 2>&1) \
+            || fail "Engine /health unreachable: ${health}"
+
+          # The SESSION cookie, not the OAuth token. This probe used to read
+          # /auth/yahoo/status, which reports on an OAuth token the bot has not
+          # used since Yahoo killed write scopes — there is no token on file, so
+          # the check returned connected:false and failed the watchdog every
+          # single day. It was monitoring a credential nothing depends on while
+          # the one everything depends on went unwatched.
+          sess=$(curl -fsS --max-time 20 -H "X-API-Key: ${ENGINE_API_KEY}" \
+            "${ENGINE_URL}/admin/session/status" 2>&1) \
+            || fail "Engine /admin/session/status unreachable: ${sess}"
+
+          if [ "$(echo "$sess" | jq -r '.present')" != "true" ]; then
+            fail "No Yahoo session stored — the bot is blind. Re-capture at ${ENGINE_URL}/admin/session/form"
+          fi
+          if [ "$(echo "$sess" | jq -r '.is_stale')" = "true" ]; then
+            # Last proof of life, not capture age: the keepalive renews the
+            # session without renewing the paste, so age_hours only grows.
+            fail "Yahoo session is stale (last verified $(echo "$sess" | jq -r '.verified_hours_ago // "never"')h ago, captured $(echo "$sess" | jq -r '.age_hours')h ago). Re-capture at ${ENGINE_URL}/admin/session/form"
+          fi
+
+          # A live bot that has stopped acting looks healthy from /health alone.
+          #
+          # This asks PER JOB, not for the newest breadcrumb. session-health runs
+          # daily at 7:05 AM PT and this probe runs at 8:20, so "the newest run"
+          # is always the heartbeat — friday-lineup could throw every single week
+          # and an unfiltered check would stay green. /api/runs/health returns the
+          # worst case across every scheduled job, each against its own freshness
+          # budget.
+          runs=$(curl -fsS --max-time 20 -H "X-API-Key: ${ENGINE_API_KEY}" \
+            "${ENGINE_URL}/api/runs/health" 2>&1) || fail "Cannot read run breadcrumbs: ${runs}"
+
+          if [ "$(echo "$runs" | jq -r '.ok')" != "true" ]; then
+            fail "$(echo "$runs" | jq -r '.detail // "run health check failed"')"
+          fi
+
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "Engine healthy. $(echo "$runs" | jq -r '.detail')"
+
+      - name: Alert on failure
+        if: steps.probe.outputs.ok != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DETAIL: ${{ steps.probe.outputs.detail }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # The token was validated in the first step, before the probe ran, so
+          # there is no getMe call here. Validating it at this point checked the
+          # credential only on days when something else had already failed, and
+          # a bad token then aborted this step before it could say so — turning
+          # the one alert that mattered into a silent 404.
+
+          read -r -d '' TEXT <<TXT || true
+          🚨 lazybot watchdog
+
+          ${DETAIL}
+
+          The bot is not managing your team right now. Set your lineup manually
+          if a game is close to kickoff.
+
+          Recover:
+            • Check Railway logs for the engine service
+            • If the Yahoo session died, re-capture it (about 30 seconds):
+              ${{ secrets.ENGINE_URL }}/admin/session/form
+            • Re-run this probe: gh workflow run watchdog.yml
+
+          Run: ${RUN_URL}
+          TXT
+
+          curl -fsS --max-time 15 -X POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXT}" >/dev/null
+
+      - name: Fail the job so the run is red
+        if: steps.probe.outputs.ok != 'true'
+        run: |
+          echo "::error::${{ steps.probe.outputs.detail }}"
+          exit 1

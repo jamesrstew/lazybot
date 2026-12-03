@@ -1,0 +1,24 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+data/cache/
+*.parquet
+.DS_Store
+.vercel
+
+# Claude Code local state (worktrees, settings.local.json).
+.claude/
+
+# Local SQLite databases. DATABASE_URL defaults to sqlite:///./fantasy_bot.db,
+# so any local run or alembic invocation drops one of these in the working tree.
+*.db
+*.db-journal

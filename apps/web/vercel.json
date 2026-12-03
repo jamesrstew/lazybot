@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ':/apps/web' ':/package.json' ':/pnpm-lock.yaml' ':/pnpm-workspace.yaml' ':/.nvmrc'"
+}
