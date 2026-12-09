@@ -605,6 +605,87 @@ class TestPrepare:
 # --------------------------------------------------------------------------
 
 
+class TestOpponentAfterKickoff:
+    """Shapes the 2026 ledger recorded, not a model of Yahoo nobody captured.
+
+    A FINISHED starter keeps his projection cell and Yahoo's total keeps
+    counting it (Fridays after a final Thursday game, Weeks 8-13). An IN
+    PROGRESS starter loses the cell while Yahoo's total still counts him (the
+    Week 6 and Week 7 Sunday 09:30 sweeps, during London games).
+    """
+
+    def snapshot(self, projections, totals, *, points=None, statuses=None):
+        from fantasy_bot.ingest.verify import VerificationReport
+        from fantasy_bot.ingest.yahoo_fetch import TeamSnapshot
+        from fantasy_bot.ingest.yahoo_html import ParsedMatchup, ParsedPlayer
+
+        return TeamSnapshot(
+            team_id="9", team_name="T", league_name="L",
+            players=[ParsedPlayer("a", "A", "QB", "BUF", "QB"),
+                     ParsedPlayer("b", "B", "WR", "PHI", "WR"),
+                     ParsedPlayer("c", "C", "RB", "CAR", "RB")],
+            projections=projections,
+            matchup=ParsedMatchup(published_totals=totals),
+            report=VerificationReport(checks_run=1),
+            points=points or {},
+            game_statuses=statuses or {},
+        )
+
+    def test_a_finished_boom_does_not_move_our_total(self):
+        from fantasy_bot.ingest.yahoo_html import PlayerPoints
+
+        # Week 12: Smith scored 37.5 on Thanksgiving, yet Yahoo still published
+        # our total as the projection sum, 108.39, against the opponent's 122.49.
+        snap = self.snapshot(
+            {"a": 21.0, "b": 12.39, "c": 75.0}, (108.39, 122.49),
+            points={"b": PlayerPoints(actual=37.5, projected=12.39)},
+        )
+        assert snap.opponent_projection == 122.49
+
+    def test_a_finished_bust_when_we_are_favored(self):
+        from fantasy_bot.ingest.yahoo_html import PlayerPoints
+
+        snap = self.snapshot(
+            {"a": 21.0, "b": 9.0, "c": 70.0}, (100.0, 95.0),
+            points={"a": PlayerPoints(actual=0.0, projected=21.0)},
+        )
+        assert snap.opponent_projection == 95.0
+
+    def test_an_in_progress_starter_without_a_projection_cell(self):
+        from structlog.testing import capture_logs
+
+        # Week 7, Sunday 09:30: three starters mid-game parsed at nothing, our
+        # sum fell to 68.61, and Yahoo published 102.75 for us, 108.23 for them.
+        # The old rule returned 102.75 -- our own total.
+        snap = self.snapshot(
+            {"c": 68.61}, (102.75, 108.23), statuses={"a": "Q2 4:12", "b": "Q2 4:12"},
+        )
+        with capture_logs() as logs:
+            assert snap.opponent_projection == 108.23
+        warned = [e for e in logs if e["event"] == "yahoo.opponent_total_inexact"]
+        assert len(warned) == 1
+        assert warned[0]["miss"] == 34.14
+        assert warned[0]["started"] == 2
+
+    def test_an_in_progress_starter_when_we_are_far_ahead(self):
+        # Week 6, Sunday 09:30: a kicker's 7.97 missing mid-game, us at 122.28
+        # against an opponent near 70.
+        snap = self.snapshot({"a": 40.0, "b": 30.0, "c": 44.49}, (122.28, 69.35))
+        assert snap.opponent_projection == 69.35
+
+    def test_an_exact_match_logs_nothing(self):
+        from structlog.testing import capture_logs
+
+        snap = self.snapshot({"a": 21.0, "b": 9.0, "c": 70.0}, (100.0, 95.0))
+        with capture_logs() as logs:
+            assert snap.opponent_projection == 95.0
+        assert not [e for e in logs if e["event"] == "yahoo.opponent_total_inexact"]
+
+    def test_a_single_published_total_that_is_not_ours(self):
+        snap = self.snapshot({"a": 21.0, "b": 9.0, "c": 70.0}, (95.0,))
+        assert snap.opponent_projection == 95.0
+
+
 class TestBlendedSnapshot:
     def snapshot(self):
         from fantasy_bot.ingest.verify import VerificationReport

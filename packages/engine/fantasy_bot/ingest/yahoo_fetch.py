@@ -108,17 +108,49 @@ class TeamSnapshot:
     def opponent_projection(self) -> float:
         """The published total that is NOT ours.
 
-        Yahoo publishes both and its own labels are inverted, so which is which
-        is settled by summing our starters — verification has already confirmed
-        that sum. Lives here rather than in a job because more than one caller
-        needs it and each re-deriving it is how the labels got trusted before.
+        Which is which is settled by summing our starters rather than trusting
+        the page's order. Lives here rather than in a job because more than one
+        caller needs it and each re-deriving it is how the labels got trusted
+        before.
 
-        Summed on Yahoo's numbers, never on blended ones: a blend moves our sum
-        away from both published totals, and "the one that is not ours" would
-        then be whichever came first -- possibly our own.
+        Summed on Yahoo's numbers, never on blended ones and never on points
+        scored: a blend moves our sum away from both published totals, and so
+        would a Thursday starter's actual. A finished game keeps its projection
+        cell, and Yahoo's total keeps counting that projection -- the ledger
+        matched our projection sum to the cent on Fridays after a final Thursday
+        game, Weeks 8-13 of 2026.
+
+        Ours is the published total NEAREST that sum, not "the one within 0.05
+        of it". The two agree whenever every projection cell parses. They differ
+        while a starter's game is IN PROGRESS: his projection cell is missing,
+        so he adds 0.0 to our sum while Yahoo's total still counts him, and
+        nothing is within 0.05. The old rule then returned the first total,
+        which on our own page is always ours. The Week 6 and Week 7 Sunday 09:30
+        sweeps of 2026, both during a London game, recorded our own total as the
+        opponent's. Nearest still misidentifies when the missing projections
+        exceed half the gap between the teams, so a mismatch is logged.
         """
+        totals = self.matchup.published_totals
         mine = self.published_total
-        others = [t for t in self.matchup.published_totals if abs(t - mine) > 0.05]
+        if len(totals) == 2:
+            ours = min(range(2), key=lambda i: abs(totals[i] - mine))
+            miss = abs(totals[ours] - mine)
+            if miss > 0.05:
+                # Expected only while a starter's game is in progress. Anything
+                # else means the parse and the page disagree.
+                log.warning(
+                    "yahoo.opponent_total_inexact",
+                    published_totals=list(totals),
+                    our_sum=round(mine, 2),
+                    miss=round(miss, 2),
+                    gap=round(abs(totals[0] - totals[1]), 2),
+                    started=sum(
+                        game_started(self.game_statuses.get(p.yahoo_id, ""))
+                        for p in self.starters
+                    ),
+                )
+            return totals[1 - ours]
+        others = [t for t in totals if abs(t - mine) > 0.05]
         return others[0] if others else mine
 
     @property
