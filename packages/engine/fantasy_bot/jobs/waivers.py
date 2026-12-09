@@ -812,8 +812,9 @@ def _opponent_now(snapshot: TeamSnapshot, league_mean: float, week: int) -> floa
     apart from ours -- see the playoff branch of `suggest_pickups` for why a
     self-matchup is the failure to avoid.
 
-    Compared against `published_total`, because that is exactly what
-    `opponent_projection` falls back to. The guard used to compare against the
+    Compared against `published_total`, because that is the sum
+    `opponent_projection` identifies our total by, and what it falls back to
+    with fewer than two published totals. The guard used to compare against the
     caller's own total -- effective points in the playoff branch, the best
     fieldable lineup for a hole fill -- and whenever an injury or a bye made
     those differ from Yahoo's raw slot sum, it missed the fallback and measured
